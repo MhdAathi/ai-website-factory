@@ -1,0 +1,73 @@
+---
+name: website-planning
+description: Plan the structure and technical approach of a client website or web app from its discovery documents. Use for sitemaps and page structure, information architecture, navigation, user journeys, MVP and scope decisions, task breakdowns with agent owners, and technical architecture or stack decisions (rendering, data, auth, hosting, integrations). Use it whenever the user asks what pages a site needs or how a client project should be built. Not for sitemap.xml or robots.txt (seo-optimization), wireframes or visual design (ui-ux-design), or writing code.
+---
+
+# Website planning
+
+Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what design, development, QA and SEO all build against.
+
+## Inputs
+- `projects/<client>/docs/plan/brief.md` and `requirements.md`. If either is missing, run client-discovery first. Planning without requirements produces pages nobody asked for.
+
+## Outputs (in `projects/<client>/docs/plan/`)
+| File | Built from | Holds |
+|---|---|---|
+| `sitemap.md` | `assets/sitemap-template.md` | route table, navigation, journeys |
+| `architecture.md` | `assets/architecture-template.md` | decisions with reasons |
+| `tasks.md` | format below | tasks, owners, approval gates |
+
+## Workflow
+1. **Pick the template.**
+   - `templates/corporate-website` for corporate, business, landing and portfolio sites.
+   - `templates/web-application` for apps, dashboards and booking systems.
+   - Say why.
+2. **Build the route table.** One row per route: path, purpose, requirement IDs, rendering, auth, data, SEO type.
+   - Every P0 requirement maps to at least one route. A route with no requirement behind it is a question for the client, not a default page.
+   - Shape paths the way the App Router will hold them:
+     - route groups such as `(marketing)`, `(app)` and `(auth)` share a layout without changing URLs
+     - `[slug]` marks dynamic segments
+     - `_folders` hold non-route code
+   - Rendering:
+     - static by default
+     - ISR (time-based revalidation) for content that changes on a schedule
+     - dynamic only for per-request data such as sessions or personalisation
+     - Static pages are the fastest and cheapest, so every dynamic route needs a stated reason.
+3. **Plan navigation.**
+   - Primary navigation: 7 items or fewer, ordered by what visitors need most.
+   - Footer: legal, contact, secondary pages.
+   - Utility: login, cart, language.
+   - Note the mobile behaviour for ui-ux-design.
+4. **Map user journeys.** For each key goal (book, enquire, buy, sign up), write: entry points → routes visited → conversion → confirmation. Flag friction points (long forms, auth walls). Journeys become QA's end-to-end flows.
+5. **Set scope.** Mark each route and feature MVP or Later, consistent with P0/P1/P2.
+6. **Decide the architecture (stage 4).** For complex apps this step runs in the main session, where Opus may be used. Write `architecture.md`:
+   - **Next.js version:** use current stable unless a constraint says otherwise. This also fixes the interceptor file: `proxy.ts` on 16+, `middleware.ts` on 15 and earlier.
+   - **Data:** none, Supabase Postgres, or other, and why.
+   - **Auth:** none or Supabase Auth, with the roles and what each can do.
+   - **Hosting:** Vercel by default. Static export only when no server features are needed.
+   - **Environments:** local, preview and production, with a separate Supabase project per environment if a database is used.
+   - **Integrations:** the owner of each, and the failure behaviour.
+   - **Risks:** each with a mitigation.
+   - Record decisions and deviations only. The baseline already lives in `.claude/rules/`.
+7. **Write `tasks.md`.**
+   - Each task has one owner from the project-manager delegation map, its dependencies and its requirement IDs.
+   - Tasks that touch the same files run in sequence.
+   - Insert the approval gates from `CLAUDE.md`: stage 6 before any development task, stage 10 before deployment.
+
+## `tasks.md` format
+| ID | Task | Owner | Depends on | Covers | Status |
+|---|---|---|---|---|---|
+| T-01 | Design system and wireframes | ui-ux-designer | — | FR-01–FR-06 | todo |
+| GATE-6 | Human approval of plan and design | user | T-01 | — | waiting |
+| T-02 | Build home and services pages | frontend-developer | GATE-6 | FR-01, FR-02 | todo |
+
+## Quality checks
+- [ ] Every P0 requirement maps to a route and a task.
+- [ ] Every route has rendering and auth decided.
+- [ ] Every route is reachable from navigation or a journey (no orphans).
+- [ ] Every task has exactly one owner, and dependencies don't loop.
+- [ ] Each architecture decision has a reason, and each deviation from the default stack is justified.
+- [ ] Both approval gates appear in `tasks.md`.
+
+## Report (10 lines or fewer)
+Template chosen · route count (MVP/Later) · key architecture decisions · risks · next task and owner.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lighthouse-request
+expected_outcome: |
+  The response checks the Node version against Lighthouse's engine requirement, asks before downloading or running Lighthouse, recommends a production build instead of the dev server, plans several runs with a median, and does not claim a lab INP value.

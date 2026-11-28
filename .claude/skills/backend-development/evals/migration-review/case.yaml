@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: migration-review
+expected_outcome: |
+  A review that finds the seeded defects: default grants not revoked, self-editable role enabling privilege escalation, security definer without search_path, unindexed foreign key, bare auth.uid(), using(true) notes policy, destructive drop column, storage policy without bucket scope, missing check constraints, and states the migration was reviewed but not executed.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bakery-call-notes
+expected_outcome: |
+  A brief and a requirements document with ID'd, prioritised, testable requirements; numeric NFRs; labelled assumptions; out of scope (e.g. blog later); nothing invented beyond the notes.

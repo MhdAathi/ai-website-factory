@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: physio-booking-email
+expected_outcome: |
+  A requirements document for a booking web app with user stories, Given/When/Then acceptance criteria, health-data privacy requirements, and open questions with owners.
