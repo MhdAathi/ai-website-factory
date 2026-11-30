@@ -3,3 +3,6 @@
 node_modules/
 .next/
 .DS_Store
+
+# Client projects are separate repositories (CLAUDE.md, Client isolation); never commit them here
+/projects/*

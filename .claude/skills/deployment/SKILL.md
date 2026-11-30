@@ -15,14 +15,14 @@ Stage 11 of the workflow in `CLAUDE.md`. Runs in the main session only, when the
 - Never use `vercel deploy --temporary`, `git add .`, `--force`, or `--prod` without confirmation. Never upgrade the Vercel CLI just to match remembered syntax. Check `vercel <command> --help` for the installed version first.
 
 ## Inputs
-- `projects/<client>/docs/plan/tasks.md` with the stage 10 final approval recorded.
+- `projects/<client>/docs/plan/approvals.md` with the stage 10 final approval (G3) recorded as a row quoting the user's words. Only the main session writes that file.
 - `docs/qa/report.md`, the code-review verdict, `docs/seo/audit.md`, `.env.example`, `docs/plan/architecture.md` (environments).
 
 ## Output
 A deployment entry appended to `tasks.md`: date, mode, commit SHA, deployment URL, checks run, approvals given, rollback target.
 
 ## Workflow
-0. **Gate.** Stop and explain if stage 10 approval isn't recorded, if QA has open blocking bugs, or if the review verdict is "changes required".
+0. **Gate.** Stop and explain if the G3 row is missing from `approvals.md` (a note in `tasks.md` does not count), if QA has open blocking bugs, or if the review verdict is "changes required".
 1. **Read-only state check.**
    - `git status`, the current branch, the remote.
    - Whether `.vercel/project.json` or `.vercel/repo.json` exists, and that the linked project is *this* client's.
@@ -47,7 +47,7 @@ A deployment entry appended to `tasks.md`: date, mode, commit SHA, deployment UR
    - `robots.txt` allows indexing and `sitemap.xml` resolves.
    - HTTPS is valid on the custom domain.
 8. **Domain** (first launch only). Add the domain to the Vercel project. Use the DNS records Vercel shows at that moment; never hard-code them from memory. Confirm before changing DNS anywhere.
-9. **Record** the deployment entry in `tasks.md`.
+9. **Record** the deployment entry in `tasks.md`, and the G4 and G5 approvals as rows in `approvals.md`.
 
 ## Rollback mode
 Follow `references/go-live-checklist.md`, section "Rollback". Confirm the target deployment with the user before running anything.

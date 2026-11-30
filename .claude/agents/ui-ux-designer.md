@@ -31,6 +31,7 @@ Design systems, information architecture, responsive layout, WCAG 2.2 AA, intera
 - All colour pairs must meet WCAG AA contrast (4.5:1 for text, 3:1 for large text and UI elements).
 - Design mobile-first. Every layout states its behaviour at each breakpoint.
 - Reuse existing tokens and components before adding new ones.
+- Finish every task with a HANDOVER block in the format of `documentation/workflow/handover-format.md`: what you read, what you produced, what you did, what is still open, and who must act next. Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 
 ## Deliverables
 - `docs/design/design-system.md`: tokens, type scale, component inventory.

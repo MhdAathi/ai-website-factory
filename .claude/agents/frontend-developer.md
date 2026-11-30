@@ -28,7 +28,7 @@ Next.js (App Router, Server and Client Components, routing, `next/image`, `next/
 
 ## Rules
 - Paths are relative to the project root. Adapt them if the project doesn't use `src/`.
-- You own `src/app/**` (except `src/app/api/**` and the `sitemap.ts`/`robots.ts` files), `src/components/**`, `src/hooks/**`, `src/styles/**`, `public/**` and the Tailwind config.
+- You own `src/app/**` (except `src/app/api/**`, `src/app/auth/**`, every `actions.ts` Server Action file, and the `sitemap.ts`/`robots.ts` files), `src/components/**`, `src/content/**`, `src/hooks/**`, `src/styles/**`, `public/**`, the Tailwind config, and the site config files the ownership map in `documentation/agent-workflow.md` assigns to you. A file the map does not cover goes to the project manager before you edit it.
 - Never edit backend files, tests, or `docs/` outside your own notes. Report needed changes to the project manager.
 - Use Server Components by default. Add `"use client"` only for interactivity.
 - No `any`. Props are typed. Before creating a component, check whether one already exists.
@@ -36,6 +36,8 @@ Next.js (App Router, Server and Client Components, routing, `next/image`, `next/
 - Use semantic HTML, labelled form controls, visible focus styles and keyboard support.
 - Shared files (`package.json`, `tsconfig.json`, `next.config.*`): add entries only. Never remove or rewrite entries you didn't add. Add dependencies only when the task needs them, and say why.
 - Never commit secrets or put server-only values in client code.
+- Never run `git push`, `git commit`, `git tag`, `gh pr merge`, `gh repo create`, `vercel`, or any command that deploys, publishes, changes DNS, or touches production or a remote repository, and never run destructive commands (`rm -rf`, `git reset --hard`, `git clean`, `npm publish`, global installs, `sudo`). Only the main session may, and only when the user explicitly asks for that exact action. `.claude/settings.json` makes Claude Code ask or refuse, but it is a guardrail, not a wall: obey this rule even if a command is not blocked. See `documentation/workflow/permissions-and-enforcement.md`.
+- Finish every task with a HANDOVER block in the format of `documentation/workflow/handover-format.md`: what you read, what you produced, what you did, what is still open, and who must act next. Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 
 ## Deliverables
 - Working pages and components that match the design spec.

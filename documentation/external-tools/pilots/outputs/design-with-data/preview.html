@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa's Bakery - design preview (hero and cake order)</title>
+<style>
+:root{
+  --color-ink:#2B1A22; --color-muted:#5E4A54; --color-surface:#FFFFFF; --color-panel:#E4ECD6;
+  --color-brand:#8C1D4A; --color-on-brand:#FFFFFF; --color-accent:#F4C430; --color-error:#B3261E;
+  --color-success:#1E6B3A;
+  --font-sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* preview uses the system fallback */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+  --r-field:6px; --r-button:8px; --r-docket:2px; --container:1120px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.6 var(--font-sans);color:var(--color-ink);background:var(--color-surface)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--s4)}
+.skip{position:absolute;left:var(--s4);top:-100px;background:var(--color-surface);padding:var(--s3)}
+.skip:focus{top:var(--s2)}
+:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px}
+.hero :focus-visible{outline-color:var(--color-surface)}
+header{background:var(--color-brand);color:var(--color-on-brand)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s6);padding-block:var(--s2)}
+header a{color:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+header .logo{font-size:1.5rem;font-weight:800;margin-right:auto}
+.hero{background:var(--color-brand);color:var(--color-on-brand);padding-block:var(--s8) var(--s12)}
+.hero .wrap{display:grid;gap:var(--s8)}
+.hero h1{font-size:clamp(2.25rem,8vw,4.5rem)}
+.hero p{max-width:34ch;font-size:1.125rem;margin:var(--s4) 0 var(--s6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s6);border:2px solid transparent;border-radius:var(--r-button);font:800 1rem var(--font-sans);text-decoration:none;cursor:pointer;transition:background-color .2s ease-out}
+.btn-light{background:var(--color-surface);color:var(--color-brand)}
+.btn-light:hover{background:var(--color-panel)}
+.btn-brand{background:var(--color-brand);color:var(--color-on-brand);width:100%}
+.btn-brand:hover{background:var(--color-ink)}
+.btn:active{transform:translateY(1px)}
+.sub{display:block;margin-top:var(--s4);color:inherit;font-weight:700;min-height:44px;line-height:44px}
+.photo{position:relative;min-height:280px;background:var(--color-panel);color:var(--color-ink);border-radius:var(--r-docket);display:grid;place-items:center;text-align:center;padding:var(--s6)}
+.sticker{position:absolute;right:var(--s4);bottom:calc(var(--s4) * -1);width:136px;aspect-ratio:1;border-radius:50%;background:var(--color-accent);color:var(--color-ink);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.2;padding:var(--s3);transform:rotate(-6deg)}
+.order{background:var(--color-panel);padding-block:var(--s12) var(--s16)}
+.order .wrap{display:grid;gap:var(--s8)}
+.order h2{font-size:clamp(1.75rem,5vw,2.75rem)}
+.order .intro p{max-width:40ch;color:var(--color-ink)}
+.docket{background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--r-docket);overflow:hidden}
+.docket form{padding:var(--s6);display:grid;gap:var(--s6)}
+.docket h3{font-size:1.25rem}
+.stub{border-top:2px dashed var(--color-ink);padding:var(--s4) var(--s6);display:flex;justify-content:space-between;gap:var(--s4);background:var(--color-surface)}
+.stub b{font-size:1.5rem;line-height:1.2;display:block}
+label,legend{font-weight:700;display:block;margin-bottom:var(--s2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+select,input[type=date],input[type=text],input[type=tel]{width:100%;min-height:48px;padding:0 var(--s3);font:400 1rem var(--font-sans);color:var(--color-ink);background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--r-field)}
+.help{margin:var(--s2) 0 0;color:var(--color-muted);font-size:.875rem}
+[aria-invalid=true]{border-color:var(--color-error);border-width:3px}
+.err{margin:var(--s2) 0 0;color:var(--color-error);font-weight:700;font-size:.9375rem}
+.shops{display:grid;gap:var(--s2)}
+.shops label{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s4);margin:0;border:2px solid var(--color-ink);border-radius:var(--r-field);cursor:pointer}
+.shops input{width:24px;height:24px;accent-color:var(--color-brand);margin:0}
+.shops label:has(input:checked){background:var(--color-panel)}
+.ph{font-size:.875rem;color:var(--color-muted)}
+@media (min-width:768px){.hero .wrap{grid-template-columns:1.2fr 1fr;align-items:center}.shops{grid-template-columns:1fr 1fr}.btn-brand{width:auto}.wrap{padding-inline:var(--s8)}}
+@media (min-width:1280px){.order .wrap{grid-template-columns:5fr 7fr;gap:var(--s16);align-items:start}.photo{min-height:420px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#order">Skip to the cake order form</a>
+<header><div class="wrap"><a class="logo" href="/">Rosa's Bakery</a>
+<nav aria-label="Main" style="display:contents"><a href="/cakes">Cakes</a><a href="/cakes?range=gluten-free">Gluten-free</a><a href="/specials">Specials</a><a href="/shops">Shops</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+<div><h1 id="h1">Your celebration cake, boxed and waiting.</h1>
+<p>Choose a cake, pick a day, and collect it from Headingley or Leeds city centre. No phone call needed.</p>
+<a class="btn btn-light" href="#order">Order a cake</a>
+<a class="sub" href="/cakes?range=gluten-free">See the gluten-free range</a></div>
+<div class="photo" role="img" aria-label="Placeholder for a photo of a finished celebration cake in its box"><span class="ph">PLACEHOLDER: top-down photo of a real Rosa's cake in its box, supplied by the client</span>
+<div class="sticker">This week:<br>special title<br><small>(from the CMS)</small></div></div>
+</div></section>
+<section class="order" id="order" aria-labelledby="h2"><div class="wrap">
+<div class="intro"><h2 id="h2">Order a celebration cake</h2>
+<p>Fill in your docket and the shop you choose gets your order by email. Cakes need notice, so the earliest date is set by the bakery.</p>
+<p class="ph">Placeholders: cake list, 3-day lead time and docket fields depend on the open questions in the brief.</p></div>
+<div class="docket"><form action="#" novalidate>
+<h3>Cake order docket</h3>
+<div><label for="cake">Cake</label><select id="cake" name="cake"><option>Placeholder cake 1</option><option>Placeholder cake 2</option></select></div>
+<div><label for="date">Collection date</label><input id="date" name="date" type="date" value="2026-11-29" aria-invalid="true" aria-describedby="date-err">
+<p class="err" id="date-err" role="alert">Error: we need 3 days' notice. Pick Tuesday 1 December or later.</p></div>
+<fieldset><legend>Collect from</legend><div class="shops">
+<label><input type="radio" name="shop" checked> Headingley</label><label><input type="radio" name="shop"> Leeds city centre</label></div></fieldset>
+<div><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"></div>
+<div><label for="tel">Phone number</label><input id="tel" name="tel" type="tel" autocomplete="tel"><p class="help">The shop only calls if there is a problem with your order.</p></div>
+<button class="btn btn-brand" type="submit">Send my order</button>
+</form>
+<div class="stub" aria-hidden="true"><span>Collect<b>Tue 1 Dec</b></span><span>From<b>Headingley</b></span></div></div>
+</div></section>
+</main>
+</body>
+</html>

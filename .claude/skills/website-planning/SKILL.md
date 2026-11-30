@@ -15,7 +15,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
 |---|---|---|
 | `sitemap.md` | `assets/sitemap-template.md` | route table, navigation, journeys |
 | `architecture.md` | `assets/architecture-template.md` | decisions with reasons |
-| `tasks.md` | format below | tasks, owners, approval gates |
+| `tasks.md` | format below | tasks with owners, dependencies, requirement ids and files; change log |
 
 ## Workflow
 1. **Pick the template.**
@@ -49,17 +49,17 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
    - **Integrations:** the owner of each, and the failure behaviour.
    - **Risks:** each with a mitigation.
    - Record decisions and deviations only. The baseline already lives in `.claude/rules/`.
-7. **Write `tasks.md`.**
-   - Each task has one owner from the project-manager delegation map, its dependencies and its requirement IDs.
+7. **Write `tasks.md`** from the project's `docs/plan/tasks.md` template, in the format below.
+   - Each task has one owner from the project-manager delegation map, its dependencies, its requirement IDs (`Covers`) and the files it may change.
    - Tasks that touch the same files run in sequence.
-   - Insert the approval gates from `CLAUDE.md`: stage 6 before any development task, stage 10 before deployment.
+   - **Gates are dependencies, not rows.** Every build task depends on `G1`, and release tasks on `G3`. A gate is met only when its row exists in `docs/plan/approvals.md`, which only the main session writes. Never write or claim an approval.
 
 ## `tasks.md` format
-| ID | Task | Owner | Depends on | Covers | Status |
-|---|---|---|---|---|---|
-| T-01 | Design system and wireframes | ui-ux-designer | — | FR-01–FR-06 | todo |
-| GATE-6 | Human approval of plan and design | user | T-01 | — | waiting |
-| T-02 | Build home and services pages | frontend-developer | GATE-6 | FR-01, FR-02 | todo |
+Full spec: `documentation/workflow/task-tracking.md`. Columns: `ID | Stage | Task | Owner | Depends | Covers | Files | Status | Done when | Result`. Status: `todo`, `doing`, `in-review`, `blocked`, `needs-approval`, `done`.
+| ID | Stage | Task | Owner | Depends | Covers | Files | Status | Done when | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| T-001 | 5 | Design system and wireframes | ui-ux-designer | — | FR-01 to FR-06 | `docs/design/**` | todo | Every page has wireframes with all states | |
+| T-002 | 7 | Build home and services pages | frontend-developer | T-001, G1 | FR-01, FR-02 | `src/app/page.tsx`, `src/app/services/**` | needs-approval | Matches wireframes at 4 widths; lint, types, build pass | |
 
 ## Quality checks
 - [ ] Every P0 requirement maps to a route and a task.
@@ -67,7 +67,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
 - [ ] Every route is reachable from navigation or a journey (no orphans).
 - [ ] Every task has exactly one owner, and dependencies don't loop.
 - [ ] Each architecture decision has a reason, and each deviation from the default stack is justified.
-- [ ] Both approval gates appear in `tasks.md`.
+- [ ] Every build task depends on `G1` and every release task on `G3`; no task row claims an approval.
 
 ## Report (10 lines or fewer)
 Template chosen · route count (MVP/Later) · key architecture decisions · risks · next task and owner.

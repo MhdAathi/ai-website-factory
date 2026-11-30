@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosa's Bakery - home hero and cake order preview</title>
+<style>
+/* Tokens. Fonts: production uses Bricolage Grotesque + Figtree via next/font; preview uses system fallbacks. */
+:root{--ink:#2B1D22;--muted:#5E4E54;--flour:#F8F6F3;--paper:#fff;--rhubarb:#A8203F;--rhubarb-d:#85182F;--blush:#F6E1E4;--custard:#F2C14E;--line:#8C7A80;--error:#B3261E;
+--f-display:"Avenir Next","Trebuchet MS",system-ui,sans-serif;--f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--r-sm:6px;--r-lg:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--flour);color:var(--ink);font:1rem/1.6 var(--f-body)}
+h1,h2{font-family:var(--f-display);line-height:1.1;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s4)}
+.skip{position:absolute;left:var(--s4);top:-60px;background:var(--ink);color:var(--paper);padding:var(--s3) var(--s4);z-index:9}
+.skip:focus{top:var(--s2)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:64px}
+.logo{font:700 1.25rem var(--f-display);color:var(--rhubarb);text-decoration:none}
+nav{display:flex;gap:var(--s4);flex-wrap:wrap}
+nav a{color:var(--ink);padding:var(--s3) var(--s1);min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border-radius:var(--r-sm);border:2px solid var(--rhubarb);background:var(--rhubarb);color:var(--paper);font:700 1rem var(--f-body);text-decoration:none;cursor:pointer;transition:background-color .2s ease-out,transform .15s ease-out}
+.btn:hover{background:var(--rhubarb-d)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--rhubarb)}.btn.ghost:hover{background:var(--blush)}
+.hero{padding:var(--s6) 0 var(--s7);display:grid;gap:var(--s6)}
+.hero h1{font-size:clamp(2.25rem,7vw,4.25rem);max-width:14ch}
+.hero p{max-width:52ch;font-size:1.125rem;color:var(--muted)}
+.acts{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.ph{aspect-ratio:4/5;border-radius:var(--r-lg) var(--r-lg) var(--r-lg) 0;background:var(--blush);display:grid;place-items:end start;padding:var(--s4);color:var(--muted);font-size:.875rem}
+.special{margin-top:var(--s3);border-left:6px solid var(--custard);padding:var(--s2) var(--s4);background:var(--paper)}
+.special b{display:block;font-family:var(--f-display)}
+.order{background:var(--blush);padding:var(--s7) 0}
+.order-grid{display:grid;gap:var(--s6)}
+.order h2{font-size:clamp(1.75rem,4.5vw,2.75rem)}
+.docket{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r-sm);display:grid}
+.docket form{padding:var(--s5);display:grid;gap:var(--s4)}
+.stub{padding:var(--s4) var(--s5);background:var(--custard);border-bottom:2px dashed var(--ink);display:flex;justify-content:space-between;gap:var(--s3);font-weight:700}
+label,legend{font-weight:700;display:block;margin-bottom:var(--s1)}
+input,select{width:100%;min-height:48px;padding:0 var(--s3);font:1rem var(--f-body);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:var(--r-sm)}
+.hint{font-size:.875rem;color:var(--muted);margin:var(--s1) 0 0}
+fieldset{border:0;margin:0;padding:0}
+.shops{display:grid;gap:var(--s2)}
+.shop{display:flex;gap:var(--s3);align-items:center;min-height:56px;padding:var(--s2) var(--s3);border:2px solid var(--line);border-radius:var(--r-sm);font-weight:400;margin:0}
+.shop input{width:20px;min-height:20px;accent-color:var(--rhubarb)}
+.shop:has(input:checked){border-color:var(--rhubarb);background:var(--blush)}
+.shop:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+@media (min-width:760px){
+ .wrap{padding:0 var(--s6)}
+ .hero{grid-template-columns:7fr 5fr;align-items:end;padding:var(--s8) 0}
+ .order-grid{grid-template-columns:4fr 7fr;align-items:start}
+ .shops{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#order">Skip to cake order</a>
+<header><div class="wrap">
+ <a class="logo" href="/">Rosa's Bakery</a>
+ <nav aria-label="Main"><a href="/cakes">Cakes</a><a href="/specials">This week</a><a href="/shops">Shops</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="h1">
+ <div>
+  <h1 id="h1">Cakes for the people at your table.</h1>
+  <p>Pick a celebration cake, choose a day, and collect it from Headingley or the city centre. No phone call needed. [Placeholder copy, to be confirmed with Rosa.]</p>
+  <div class="acts"><a class="btn" href="#order">Order a celebration cake</a><a class="btn ghost" href="/cakes?range=gluten-free">See the gluten-free range</a></div>
+ </div>
+ <div>
+  <div class="ph" role="img" aria-label="Placeholder for a photograph of a finished celebration cake">[Photo placeholder: hero cake, 4:5]</div>
+  <p class="special"><b>This week at Rosa's</b>[Placeholder special title and one line, published by Rosa. Hidden after its end date.]</p>
+ </div>
+</section>
+<section class="order" id="order" aria-labelledby="h2"><div class="wrap order-grid">
+ <div>
+  <h2 id="h2">Order a cake</h2>
+  <p>Pick a cake, a day and a shop. We confirm by email, and the shop you choose gets your order straight away.</p>
+  <p class="hint">Cakes need [lead time TBC] days' notice. Allergies? Tell us in the shop's confirmation reply.</p>
+ </div>
+ <div class="docket">
+  <div class="stub"><span>Order docket</span><span>Collection only</span></div>
+  <form action="/cakes" method="post" novalidate>
+   <div><label for="cake">Cake</label>
+    <select id="cake" name="cake" required><option value="">Choose a cake</option><option>[Placeholder] Lemon drizzle celebration cake</option><option>[Placeholder] Chocolate fudge cake</option><option>[Placeholder] Gluten-free carrot cake</option></select></div>
+   <div><label for="date">Collection date</label>
+    <input id="date" name="date" type="date" min="2026-12-02" required aria-describedby="date-hint">
+    <p class="hint" id="date-hint">Earliest date depends on lead time. Too early? An error appears here: "Choose [date] or later."</p></div>
+   <fieldset><legend>Collect from</legend><div class="shops">
+    <label class="shop"><input type="radio" name="shop" value="headingley" required> Headingley</label>
+    <label class="shop"><input type="radio" name="shop" value="city-centre"> City centre</label></div></fieldset>
+   <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+   <div><label for="email">Email, for your confirmation</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+   <button class="btn" type="submit">Send my order</button>
+  </form>
+ </div>
+</div></section>
+</main>
+</body>
+</html>

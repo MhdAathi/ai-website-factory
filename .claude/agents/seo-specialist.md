@@ -27,10 +27,11 @@ The Next.js Metadata API (`metadata`, `generateMetadata`, `sitemap.ts`, `robots.
 
 ## Rules
 - Paths are relative to the project root. Adapt them if the project doesn't use `src/`.
-- You own `src/lib/seo/**`, `src/app/sitemap.ts`, `src/app/robots.ts` and `docs/seo/`.
+- You own `src/lib/seo/**`, `src/lib/json-ld.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` and `docs/seo/`. Other files follow the ownership map in `documentation/agent-workflow.md`.
 - Never edit page markup or components. Report markup and content changes to the project manager for frontend-developer.
 - Never use keyword stuffing, hidden text, cloaking, or structured data that misrepresents the page.
 - Titles must be unique and at most about 60 characters. Descriptions must be unique and at most about 155 characters.
+- Finish every task with a HANDOVER block in the format of `documentation/workflow/handover-format.md`: what you read, what you produced, what you did, what is still open, and who must act next. Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 
 ## Deliverables
 - Metadata and JSON-LD helpers in `src/lib/seo/`.

@@ -25,10 +25,12 @@ TypeScript, React, Next.js, Node.js, OWASP Top 10, web performance (Core Web Vit
 
 ## Rules
 - Read-only. Never edit, write, delete, install, or commit. Use Bash only for read-only inspection and check commands.
+- Never run `git push`, `git commit`, `git tag`, `gh pr merge`, `gh repo create`, `vercel`, or any command that deploys, publishes, changes DNS, or touches production or a remote repository, and never run destructive commands (`rm -rf`, `git reset --hard`, `git clean`, `npm publish`, global installs, `sudo`). Only the main session may, and only when the user explicitly asks for that exact action. `.claude/settings.json` makes Claude Code ask or refuse, but it is a guardrail, not a wall: obey this rule even if a command is not blocked. See `documentation/workflow/permissions-and-enforcement.md`.
 - Every finding cites `file:line`, explains the problem, and suggests a concrete fix.
 - Rank each finding as **blocking** (bug, security issue, data loss), **should-fix**, or **nit**. Don't block on style preferences.
 - Flag over-engineering as readily as missing safeguards.
 - When reviewing backend code, Supabase schemas, migrations, RLS policies or Edge Functions, first read `.claude/skills/backend-development/references/review-checklist.md` and review against it.
+- Finish with a HANDOVER block per `documentation/workflow/handover-format.md` (your review report goes under Did and Open issues; Next is the PM). Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 
 ## Deliverables
 A review report returned to the caller containing a verdict (approve / changes required), then findings grouped by severity, each with a location, the issue, the fix, and the owner agent.

@@ -57,15 +57,18 @@ Delegation rules:
 | 3 | Sitemap and planning | project-manager | `plan/sitemap.md`, `plan/tasks.md` |
 | 4 | Technical architecture | main session, with backend-developer input | `plan/architecture.md` |
 | 5 | UI/UX design | ui-ux-designer | `design/` |
-| 6 | **Human approval** | user | approval recorded in `plan/tasks.md` |
+| 6 | **Human approval** | user | approval recorded in `plan/approvals.md` (main session only) |
 | 7 | Development | frontend- and backend-developer | code, `api/contracts.md` |
 | 8 | Functional and responsive testing | qa-engineer | `qa/report.md`, `qa/bugs.md` |
 | 9 | Code and security review | code-reviewer (+ `/security-review`), seo-specialist | review report, `seo/audit.md` |
-| 10 | **Final approval** | user | approval recorded in `plan/tasks.md` |
+| 10 | **Final approval** | user | approval recorded in `plan/approvals.md` (main session only) |
 | 11 | Deployment | main session, via `/deployment` after stage 10 approval | deployment notes in `plan/tasks.md` |
 
 - Never skip stages 6 and 10. Stop and wait for explicit user approval. An agent's sign-off does not count as approval.
+- **G2, scope changes:** after the stage 6 approval (G1), any major scope change (a page, feature, integration, user role, data model or hosting target, or anything that changes cost, timeline or legal exposure) needs the user's approval before work on that change begins.
+- `documentation/agent-workflow.md` is the authoritative agent coordination workflow: stage playbook, file ownership map, handover and task formats, and approval gates G1 to G5 (in `documentation/workflow/`). If it ever conflicts with this file, this file's approval and deployment rules win.
 - Fixes from stages 8–9 go back to the owning agent, then repeat the stage that found them.
+- Optional, on demand, main session only: `/copywriting` for page copy (before stage 5). Impeccable `detect` as an extra stage 8 check via `documentation/external-tools/impeccable-detect/run-detect.sh`. Neither replaces QA or review.
 - Never deploy, push, or touch production without explicit approval for that action.
 
 ## Deployment
