@@ -56,6 +56,14 @@ normalize() {
   lower "$out"
 }
 
+# Scope: act only inside a factory-managed folder, so the hook is safe to enable globally as a plugin.
+#   - a client project folder that has docs/plan/ (plugin mode), or
+#   - the factory root itself (.claude/agents and documentation/workflow both exist).
+# Anywhere else it does nothing, whoever the agent is.
+if [ ! -d "$root/docs/plan" ] && { [ ! -d "$root/.claude/agents" ] || [ ! -d "$root/documentation/workflow" ]; }; then
+  exit 0
+fi
+
 nroot=$(normalize "$root")
 protected_path() {   # $1 = already normalised absolute path
   case "$1" in

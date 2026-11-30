@@ -1,0 +1,39 @@
+# UI checklist
+
+Run this on every screen before handoff. Each line is a pass/fail check. The thresholds (contrast, target size, breakpoints, motion timings) live in `design-standards.md` and are not repeated here.
+
+## Keyboard and focus
+- [ ] Every action works with the keyboard alone, in a logical tab order.
+- [ ] Focus is always visible (`:focus-visible`) and never hidden behind sticky headers.
+- [ ] Dialogs and drawers move focus in, trap it, close on Escape, and return focus to the trigger.
+- [ ] Custom widgets (menus, tabs, comboboxes) follow the WAI-ARIA Authoring Practices patterns.
+
+## Targets and input
+- [ ] Small icons have a larger invisible hit area; touch targets meet the size in `design-standards.md`.
+- [ ] Text inputs are at least 16px on mobile, so iOS doesn't zoom on focus.
+- [ ] Browser zoom and paste are never disabled.
+- [ ] Every drag, swipe or gesture also has a tap or keyboard alternative.
+
+## Forms
+- [ ] Every control has a visible label; placeholder text is never the only label.
+- [ ] `type`, `name` and `autocomplete` are set so autofill and mobile keyboards work.
+- [ ] Errors appear next to the field, and focus moves to the first error on submit.
+- [ ] Submit stays enabled until it is pressed, then shows progress and blocks duplicate submits.
+- [ ] Input the field can't accept is not silently blocked; it is explained.
+
+## Navigation and state
+- [ ] Links navigate (`<a>` or `Link`) and buttons act. Never swap them.
+- [ ] Filters, tabs and pagination live in the URL, so refresh, share and Back work.
+- [ ] Destructive actions ask for confirmation or offer Undo.
+- [ ] Async results (toasts, inline validation) are announced through a polite live region.
+
+## Content and layout
+- [ ] No horizontal scroll at any width.
+- [ ] Long names, long words, empty values and very long lists don't break the layout.
+- [ ] Images have explicit dimensions or an aspect ratio, so nothing shifts on load.
+- [ ] Loading indicators keep the button's label and don't flash on fast responses.
+- [ ] Empty, loading, error and success states match the wireframe.
+
+## Motion
+- [ ] Motion answers an action or guides attention once; nothing loops for decoration.
+- [ ] `prefers-reduced-motion` removes or shortens all non-essential motion.

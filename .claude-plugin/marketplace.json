@@ -1,0 +1,11 @@
+{
+  "name": "website-factory",
+  "owner": { "name": "AI Website Factory" },
+  "plugins": [
+    {
+      "name": "website-factory",
+      "source": "./plugins/website-factory",
+      "description": "Seven agents, nine skills, gated workflow and guardrails for client website builds."
+    }
+  ]
+}

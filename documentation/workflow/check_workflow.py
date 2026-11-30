@@ -136,6 +136,32 @@ check("H7 protect-records hook exists and is executable", hook.is_file() and _os
 check("H8 settings register the hook for Write, Edit and Bash", st.is_file() and "protect-records.sh" in st.read_text() and "Bash" in st.read_text())
 check("H9 permissions-and-enforcement.md exists and states the limits", (R/"documentation/workflow/permissions-and-enforcement.md").is_file() and "not a security boundary" in (R/"documentation/workflow/permissions-and-enforcement.md").read_text().lower())
 
+# P. plugin (plugins/website-factory), generated from the sources above
+import json as _j, subprocess as _sp
+PL = R/"plugins/website-factory"
+chk = _sp.run([sys.executable, "-I", str(R/"documentation/workflow/build-plugin.py"), "--check"], capture_output=True, text=True)
+check("P1 plugin is up to date with its sources (build-plugin.py --check)", chk.returncode == 0, chk.stdout.strip()[:200])
+pj = _j.loads((PL/".claude-plugin/plugin.json").read_text())
+check("P2 plugin manifest names website-factory", pj.get("name") == "website-factory")
+pa = sorted(f.stem for f in (PL/"agents").glob("*.md"))
+check("P3 plugin has the same 7 agents as the factory", pa == sorted(agents), str(pa))
+ps = sorted(d.name for d in (PL/"skills").iterdir() if d.is_dir())
+check("P4 plugin has the 9 factory skills plus start", ps == sorted(skills_on_disk | {"start"}), str(ps))
+hj = _j.loads((PL/"hooks/hooks.json").read_text())
+hcmd = hj["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+check("P5 plugin registers protect-records.sh for Write, Edit and Bash, and it is executable", "protect-records.sh" in hcmd and "Bash" in hj["hooks"]["PreToolUse"][0]["matcher"] and _os.access(PL/"hooks/protect-records.sh", _os.X_OK))
+check("P6 plugin hook is identical to the factory hook", (PL/"hooks/protect-records.sh").read_bytes() == (R/".claude/hooks/protect-records.sh").read_bytes())
+ptext = {f.stem: f.read_text() for f in (PL/"agents").glob("*.md")}
+check("P7 no plugin agent uses frontmatter that plugins ignore (hooks, permissionMode, mcpServers)", not any(re.search(r"^(hooks|permissionMode|mcpServers):", t.split("---")[1], re.M) for t in ptext.values()))
+check("P8 project-manager allowlist names the namespaced agents", "Agent(website-factory:ui-ux-designer" in ptext["project-manager"] and "Agent(ui-ux-designer" not in ptext["project-manager"])
+check("P9 no plugin agent may write into the plugin folder", not any("Write only to" in l and "CLAUDE_PLUGIN_ROOT" in l for t in ptext.values() for l in t.splitlines()))
+check("P10 plugin keeps /deployment and /start user-triggered only", all("disable-model-invocation: true" in (PL/"skills"/n/"SKILL.md").read_text() for n in ("deployment", "start")))
+check("P11 plugin keeps the pinned copywriting skill byte-identical", (PL/"skills/copywriting/SKILL.md").read_bytes() == (R/".claude/skills/copywriting/SKILL.md").read_bytes())
+sk = _sp.run([sys.executable, "-I", str(R/"documentation/workflow/check_skills.py"), *[str(PL/"skills"/n) for n in ps]], capture_output=True, text=True)
+check("P12 every plugin skill passes the skill validator", sk.returncode == 0, sk.stdout[-200:])
+check("P13 marketplace lists the plugin", _j.loads((R/".claude-plugin/marketplace.json").read_text())["plugins"][0]["name"] == "website-factory")
+check("P14 plugin ships no settings.json (a plugin cannot enforce permission rules; start merges them)", not (PL/"settings.json").exists())
+
 print(f"PASS {len(passes)}   FAIL {len(fails)}")
 for x in fails: print("  FAIL", x)
 print("owner counts:", counts)

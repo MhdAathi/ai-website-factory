@@ -11,7 +11,9 @@ pass=0; fail=0
 report() { if [ "$1" = PASS ]; then pass=$((pass+1)); else fail=$((fail+1)); fi; printf '%-4s %s\n' "$1" "$2"; }
 
 echo "== Hook tests (offline)"
-P=/tmp/enforce-test-project
+TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
+P=$TMPD/proj; mkdir -p "$P/docs/plan"          # a factory-managed folder: the hook only acts where docs/plan exists
+OTHER=$TMPD/other-project; mkdir -p "$OTHER"   # any other project: the hook must stay out of the way
 hook() { printf '%s' "$1" | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"; }
 t() { # name expected(deny|allow) json
   out=$(hook "$3"); if printf '%s' "$out" | grep -q '"permissionDecision":"deny"'; then got=deny; elif printf '%s' "$out" | grep -q '"permissionDecision":"ask"'; then got=ask; else got=allow; fi
@@ -59,6 +61,10 @@ t "agent: listing .claude/ with a /dev/null redirect is allowed" allow "$(B "$A$
 t "agent: redirect into approvals.md is still denied with a transcript_path" deny "$(B "$A$TP" 'echo x >> docs/plan/approvals.md')"
 t "main: python3 script is not prompted" allow "$(B "$TP" 'python3 -I documentation/workflow/check_skills.py')"
 t "main: redirect into approvals.md is still asked with a transcript_path" ask "$(B "$TP" 'echo x >> docs/plan/approvals.md')"
+# Scope: with the plugin enabled globally the hook runs in every project, so it must do nothing outside factory folders.
+hook_other() { printf '%s' "$1" | CLAUDE_PROJECT_DIR=$OTHER /bin/bash "$HOOK"; }
+out=$(hook_other "$(W "$A" Write $OTHER/docs/plan/approvals.md)"); [ -z "$out" ] && report PASS "scope: agent in an unrelated project is not blocked [allow]" || report FAIL "scope: hook acted outside a factory folder"
+out=$(hook_other "$(W "$A" Write $OTHER/CLAUDE.md)"); [ -z "$out" ] && report PASS "scope: unrelated project CLAUDE.md is not protected [allow]" || report FAIL "scope: hook acted outside a factory folder"
 t "KNOWN LIMIT: Bash with a variable-built path is not caught" allow "$(B "$A" 'f=appro; echo x > docs/plan/${f}vals.md')"
 out=$(printf 'not json at all' | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"); [ -z "$out" ] && report PASS "garbage input is ignored (fails open)" || report FAIL "garbage input produced output"
 out=$(printf '' | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"); [ -z "$out" ] && report PASS "empty input is ignored (fails open)" || report FAIL "empty input produced output"

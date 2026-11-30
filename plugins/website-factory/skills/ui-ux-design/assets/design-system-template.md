@@ -1,0 +1,42 @@
+# [Client] — Design system
+
+**Status:** Draft, awaiting stage 6 approval
+
+## Direction
+**Subject:** [industry, audience, main job, materials and vocabulary of their world]
+**Concept:** [one sentence]
+**Signature element:** [the one memorable thing, and why it fits this client]
+**Revisions after review:** [what read as a default, what replaced it, and why]
+
+## Colour
+| Token | Value | Role |
+|---|---|---|
+| `--color-ink` | #… | body text |
+| `--color-surface` | #… | page background |
+| `--color-brand` | #… | primary actions |
+| `--color-accent` | #… | [one specific use] |
+| `--color-success` / `--color-warning` / `--color-error` / `--color-info` | #… | feedback |
+
+## Typography
+| Role | Family | Sizes (mobile → desktop) | Weight | Line-height |
+|---|---|---|---|---|
+| Display | | | | |
+| Body | | 16px → 18px | | 1.5–1.7 |
+
+Scale ratio: [e.g. 1.25] · Max line length: [~70ch]
+
+## Space, radius, elevation
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96 px
+- Radius: [values and where each applies, varied by hierarchy]
+- Shadow: [values, or "none: borders only", and why]
+
+## Layout
+- Container widths, grid columns per breakpoint, section rhythm.
+
+## Motion
+- [Interactions with motion, duration, easing]. Reduced-motion fallback: [behaviour].
+
+## Components
+| Component | Variants | States |
+|---|---|---|
+| Button | primary, secondary, ghost | default, hover, focus, active, disabled, loading |
