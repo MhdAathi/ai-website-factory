@@ -30,7 +30,7 @@ REWRITE = re.compile(r"(?<![\w./}-])(documentation|templates)/")
 DOC_FILES = ["agent-workflow.md"]
 DOC_TREES = ["workflow", "qa", "deployment"]
 DOC_SKIP = {"check_workflow.py", "check_qa_docs.py", "check_deployment_docs.py", "check_skills.py", "test_check_skills.py",
-            "build-plugin.py", "plugin.md", "test-plugin-live.py", "test-enforcement.sh", "test-enforcement-live.py", "README.md"}
+            "build-plugin.py", "claude_binary.py", "test_claude_binary.py", "plugin.md", "test-plugin-live.py", "test-enforcement.sh", "test-enforcement-live.py", "README.md"}
 RULES_FOR = {  # rule files each agent must read first (CLAUDE.md and .claude/rules cannot ship in a plugin)
     "project-manager": ["security-rules"], "ui-ux-designer": ["design-standards", "security-rules"],
     "frontend-developer": ["coding-standards", "design-standards", "security-rules"],

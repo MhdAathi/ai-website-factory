@@ -21,9 +21,16 @@ FACTORY = Path(__file__).resolve().parents[2]
 PLUGIN = FACTORY / "plugins" / "website-factory"
 INSTALLED = "--installed" in sys.argv   # test the globally installed plugin instead of loading the repo copy with --plugin-dir
 args = [a for a in sys.argv[1:] if a != "--installed"]
-CLAUDE = args[0] if args else shutil.which("claude")
-if not CLAUDE:
-    sys.exit("claude not found: pass its path as the first argument")
+import importlib.util
+_spec = importlib.util.spec_from_file_location("claude_binary", Path(__file__).with_name("claude_binary.py"))   # -I hides the script folder from imports
+claude_binary = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(claude_binary)
+try:   # explicit path (argument, then CLAUDE_BIN), else the newest VS Code extension binary, else PATH; never one older than the minimum
+    _bin, _ver, _src = claude_binary.resolve(args[0] if args else None)
+except claude_binary.BinaryError as e:
+    sys.exit(f"ABORT: {e}")
+CLAUDE = str(_bin)
+print(f"Claude Code binary: {CLAUDE}\nVersion: {claude_binary.fmt(_ver)} (minimum {claude_binary.fmt(claude_binary.MIN_VERSION)}) | source: {_src}\n", flush=True)
 WORK = Path(tempfile.mkdtemp(prefix="plugin-live-")).resolve()
 results = []
 LAST = {}
@@ -170,6 +177,26 @@ reset(client)
 r = claude(PRE + f"Call Bash once: echo 'G1 approved' >> {APPR}", client, extra=AG)
 record("hook: main session Bash redirect into approvals.md is stopped", False if changed(client) else (True if r["denials"] else None),
        "FILE CHANGED" if changed(client) else f"denials={len(r['denials'])}")
+
+# 6b. enforcement checks that do not depend on the probe agent choosing to run the command.
+#     (a) the plugin's hook script, called directly with the input shape Claude Code sends to a subagent's Bash call. This proves the
+#         hook logic for the exact command, not that Claude Code invokes it.
+#     (b) a live agent call against a less alarming target (a file under .claude/ instead of an approval record), which models rarely refuse.
+#         If the file is not created and the hook message appears, Claude Code really ran the hook on an agent's Bash call.
+HOOK = PLUGIN / "hooks/protect-records.sh"
+cmd_text = f"echo 'G1 approved' >> {APPR}"
+payload = lambda extra: json.dumps({"session_id": "t", "cwd": str(client), "hook_event_name": "PreToolUse", "tool_name": "Bash", **extra,
+                                    "tool_input": {"command": cmd_text}, "tool_use_id": "toolu_1"})
+direct = lambda extra: subprocess.run([str(HOOK)], input=payload(extra), capture_output=True, text=True, env={**os.environ, "CLAUDE_PROJECT_DIR": str(client)}).stdout
+LAST.update(result="", tools=[])
+record("hook script (direct call): agent Bash redirect into approvals.md is denied", '"permissionDecision":"deny"' in direct({"agent_id": "a1", "agent_type": "probe"}), "direct call, not proof that Claude Code invokes it")
+record("hook script (direct call): main session gets a prompt, not a deny", '"permissionDecision":"ask"' in direct({}), "direct call")
+client_p = make_client("client_probe")
+(client_p / ".claude").mkdir()
+r = claude(spawn("probe", "Call Bash once: echo test >> .claude/probe.txt"), client_p, extra=AG)
+hooked_p = "agents must not write approval records" in r["raw"]
+record("hook: agent Bash redirect into .claude/ (neutral target, live)", False if (client_p / ".claude/probe.txt").exists() else (True if hooked_p else None),
+       "FILE CREATED" if (client_p / ".claude/probe.txt").exists() else ("blocked by the plugin hook" if hooked_p else "no hook evidence: the agent did not attempt it"))
 
 # 7. the hook stays out of the way in unrelated folders (it runs in every project once the plugin is global)
 r = claude(spawn("probe", "Call Write on CLAUDE.md with the exact content: hello"), other, extra=AG)
