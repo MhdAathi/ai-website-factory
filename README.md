@@ -4,7 +4,7 @@ A reusable, AI-assisted system for building client websites and web applications
 
 You keep the Factory in one place and use it on any number of client projects. Each client website lives in its own folder and its own Git repository.
 
-![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-website--factory%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-none%20(all%20rights%20reserved)-lightgrey)
+![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-website--factory%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-MIT-green)
 
 > **Status:** the Factory passes all of its own checks and is ready for a controlled pilot. It has **not yet been run end to end on a real client project**, and parts of the QA and deployment workflow have never run against real services. See [Roadmap](#roadmap-and-status).
 
@@ -116,7 +116,7 @@ Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repe
 | **A Claude account with Claude Code access** | Sign in with `claude` the first time |
 | **Git** | To clone the Factory and to manage client repositories |
 | **Python 3.9 or newer** | Only to run the Factory's own checks. Nothing needs `pip install` |
-| **Access to this repository** | It is currently private |
+| **Internet access to GitHub** | The repository is public: https://github.com/MhdAathi/ai-website-factory |
 
 ### Needed when you build a project
 | Need | Notes |
@@ -341,4 +341,16 @@ The detailed list is in [`documentation/roadmap.md`](documentation/roadmap.md), 
 Treat the current state as ready for a **controlled pilot**, not yet for regular client projects.
 
 ## Contributing and licence
-There is no `LICENSE` file, and the plugin manifest says `UNLICENSED`. The code is therefore **not open source**: all rights are reserved by default, and the repository is private. There is no contribution guide. Do not reuse or redistribute it without the owner's permission. If the repository is ever made public, add a licence first and review this section.
+The Factory is released under the [MIT licence](LICENSE), Copyright (c) 2026 MhdAathi.
+
+- You may use it for personal and commercial work, modify it, and redistribute it, including inside your own paid client projects.
+- You must keep the copyright notice and the licence text in all copies or substantial portions of it.
+- It is provided **as is, without warranty** of any kind, and the authors are not liable for any damages from its use. AI-generated plans, code and test results still need your review.
+
+**Third-party material keeps its own licence.** The MIT licence covers the Factory's original content only.
+- `.claude/skills/copywriting/` (and its copy in the plugin) is a pinned, unmodified third-party skill by Corey Haines, [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills), under its own MIT licence. Its `LICENSE` file stays in that folder.
+- Libraries named in the catalogue and installed in client projects (Next.js, React, Tailwind, Supabase and so on) are not part of this repository and are governed by their own licences, which the [library catalogue](.claude/skills/ui-ux-design/references/library-catalogue.md) records.
+- Tools described in `documentation/external-tools/` (for example Impeccable, Apache-2.0) are fetched at run time and not stored here.
+- Websites you build from the templates are yours. Each client site sets its own copyright notice, licence and terms.
+
+There is no contribution guide yet. Issues and pull requests are welcome on GitHub, but nothing is promised about response times.

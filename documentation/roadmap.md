@@ -3,7 +3,7 @@
 Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `c4a5a4b` (stages 2.5 to 8), `139b72e` (plugin), `b16e449` (library catalogue, motion principles, standards audit). Anything marked uncommitted is not in a commit yet. Nothing has been deployed.
 
 ## Stage 1: workspace
-- [x] Folder structure, 7 agents, 3 rules, root `CLAUDE.md`, audit, git repository (`main`, private GitHub remote)
+- [x] Folder structure, 7 agents, 3 rules, root `CLAUDE.md`, audit, git repository (`main`, GitHub remote; public since 2026-12-01)
 
 ## Stage 2: skills
 - [x] Research of candidate repositories (8 topic files, comparison)
@@ -93,7 +93,13 @@ Details and limits: [workflow/plugin.md](workflow/plugin.md).
 - [ ] Always-on cost: about 2.2k tokens in every session on this machine while the plugin is enabled globally
 - [ ] Not yet run in a real client project. Run `/website-factory:start` there only after reviewing this section
 
-## Live-test harness and README (uncommitted)
+## Licence and public release (uncommitted)
+- [x] Repository made public (2026-12-01) after a scan of all commits found no secrets and one author (GitHub noreply address)
+- [x] MIT `LICENSE` (Copyright (c) 2026 MhdAathi, the GitHub handle, as chosen by the owner); plugin manifest `license: MIT`; README licence and third-party sections. The vendored `copywriting` skill keeps its own MIT licence file (Corey Haines)
+- [ ] Enable and verify branch protection on `main` now that the repository is public (not yet done or tested)
+- [ ] Unclear provenance to review before relying on it: the pilot output `documentation/external-tools/pilots/outputs/design-with-data/` cites UI/UX Pro Max data rows (upstream MIT); it quotes row numbers, not copied files
+
+## Live-test harness and README (committed in `a3d900f`, `c6bbe3c`)
 - [x] `claude_binary.py` picks the explicit path or `CLAUDE_BIN`, else the newest VS Code extension binary, else `claude` on PATH, and aborts below 2.1.325. 10 offline tests pass. `test-plugin-live.py` prints the binary and version first, and has three new hook cases (direct hook call, main-session ask, live agent Bash redirect into `.claude/`)
 - [x] Root `README.md`: install, start and first-project guide. Verified: the plugin commands, marketplace validation, `claude plugin list`, and that a plain folder session lists the 7 agents and the `website-factory:*` skills, including `start` and `deployment`
 - [ ] Not tested: installing from a fresh clone on another machine or account, installing from the GitHub source instead of a local path, Windows, and the `/agents` and `/reload-plugins` screens (only the session's agent and command lists were read)

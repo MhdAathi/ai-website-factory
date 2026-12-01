@@ -61,7 +61,7 @@ Recommended repository rules (Settings, Rules or Branches):
 - Block force pushes and branch deletion; require linear history; apply the rules to administrators.
 - Turn on secret scanning and push protection where the plan allows.
 
-**Availability limit, observed 2026-11-30:** on the factory's private repository, GitHub answered "Upgrade to GitHub Pro or make this repository public" when asked for branch protection. Protected branches on private repositories need a paid plan. Check each client repository. Where protection is unavailable, the compensating controls are:
+**Availability limit, observed 2026-11-30:** on the factory's private repository, GitHub answered "Upgrade to GitHub Pro or make this repository public" when asked for branch protection. Protected branches on private repositories need a paid plan. Check each client repository. (Update 2026-12-01: the factory repository is now public, where branch protection should be available on a free plan. That is not yet enabled or verified.) Where protection is unavailable, the compensating controls are:
 1. **Vercel staging** (auto-assign production domains off): a bad push to `main` cannot change the live site. This is the control that matters most.
 2. The PR habit, with the main session never pushing to `main` unasked.
 3. Optional local `pre-push` hook that refuses pushes to `main` (copy to `.git/hooks/pre-push`, `chmod +x`):
