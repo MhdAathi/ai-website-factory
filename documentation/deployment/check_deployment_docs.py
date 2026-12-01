@@ -40,7 +40,7 @@ for phrase in ("`/deployment` is the only way to deploy", "Production needs its 
     check(f"A8 CLAUDE.md keeps: {phrase}", phrase in claude)
 check("A9 CLAUDE.md names G2 and the workflow document", "G2, scope changes" in claude and "documentation/agent-workflow.md" in claude)
 wf = list((R / ".github").rglob("*")) if (R / ".github").exists() else []
-check("A10 factory has no .github workflows", not wf)
+check("A10 DevForge has no .github workflows", not wf)
 check("A11 no vercel.json, .vercel or deploy config in the repo or templates", not [p for p in list(R.rglob("vercel.json")) + list(R.rglob(".vercel")) if "node_modules" not in p.parts])
 settings = [p for p in (R / ".claude").glob("settings*.json")]
 bad_settings = []
@@ -60,7 +60,7 @@ for t in ("corporate-website", "web-application"):
     g = read(R / f"templates/{t}/.gitignore")
     check(f"A16 {t} .gitignore covers .vercel and .env*", re.search(r"^\.vercel$", g, re.M) and ".env*" in g and "!.env.example" in g)
     check(f"A17 {t} has no CI or deploy files", not (R / f"templates/{t}/.github").exists())
-check("A18 factory .gitignore keeps client projects out", re.search(r"^/projects/\*$", read(R / ".gitignore"), re.M) is not None)
+check("A18 DevForge .gitignore keeps client projects out", re.search(r"^/projects/\*$", read(R / ".gitignore"), re.M) is not None)
 secretish = re.search(r"(sk_live_|BEGIN [A-Z ]*PRIVATE KEY|vercel_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{20,})", all_docs + ci + read(R / ".claude/settings.json"))
 check("A19 no secret-like strings in the deployment documents", not secretish)
 

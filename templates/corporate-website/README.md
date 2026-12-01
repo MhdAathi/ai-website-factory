@@ -1,6 +1,6 @@
 # Corporate website template
 
-A starting point for brochure and corporate sites: static pages, a validated contact form, security headers, SEO basics and an accessible, responsive layout. No database and no auth. It follows the factory rules in `.claude/rules/` (coding, design, security).
+A starting point for brochure and corporate sites: static pages, a validated contact form, security headers, SEO basics and an accessible, responsive layout. No database and no auth. It follows the DevForge rules in `.claude/rules/` (coding, design, security).
 
 ## What is included
 | Area | Contents |
@@ -17,7 +17,7 @@ No shadcn/ui, animation library, analytics or CMS are included. Add them only wh
 ## Start a client project
 1. Copy this folder to `projects/<client>/` (never edit the template for one client).
 2. `git init`, and confirm `git check-ignore .env.local` prints the path before the first commit.
-3. Do stages 1 to 6 of the factory workflow in `docs/` first (brief, requirements, sitemap, architecture, design system, approval). Do not edit the code before the design system is approved.
+3. Do stages 1 to 6 of the DevForge workflow in `docs/` first (brief, requirements, sitemap, architecture, design system, approval). Do not edit the code before the design system is approved.
 4. `npm ci` (uses the committed lockfile). Copy `.env.example` to `.env.local`.
 5. Replace every placeholder: `grep -rn "\[\[" src docs`. The build must not ship with any left.
 6. Mirror the approved design system into the tokens in `src/app/globals.css`.

@@ -4,7 +4,7 @@ The skill size check lives elsewhere; this one checks the workflow documents aga
 CLAUDE.md, the two templates and the deployment skill. Exit code 1 means a failure."""
 import re, sys, hashlib, fnmatch
 from pathlib import Path
-R = Path(__file__).resolve().parents[2]  # factory root
+R = Path(__file__).resolve().parents[2]  # DevForge root
 fails, passes = [], []
 def check(name, ok, detail=""):
     (passes if ok else fails).append(name + (f": {detail}" if detail and not ok else ""))
@@ -203,30 +203,30 @@ import re as _r2
 check("T3 no agent preloads more than 2 skills", all(len(_r2.findall(r"^  - ", _r2.search(r"^skills:\n((?:  - .*\n)+)", a["text"], _r2.M).group(1), _r2.M)) <= 2 for a in agents.values() if _r2.search(r"^skills:\n", a["text"], _r2.M)))
 check("T4 token-efficiency document exists and CLAUDE.md links it", (R/"documentation/workflow/token-efficiency.md").is_file() and "token-efficiency.md" in _t("CLAUDE.md"))
 
-# P. plugin (plugins/website-factory), generated from the sources above
+# P. plugin (plugins/devforge), generated from the sources above
 import json as _j, subprocess as _sp
-PL = R/"plugins/website-factory"
+PL = R/"plugins/devforge"
 chk = _sp.run([sys.executable, "-I", str(R/"documentation/workflow/build-plugin.py"), "--check"], capture_output=True, text=True)
 check("P1 plugin is up to date with its sources (build-plugin.py --check)", chk.returncode == 0, chk.stdout.strip()[:200])
 pj = _j.loads((PL/".claude-plugin/plugin.json").read_text())
-check("P2 plugin manifest names website-factory", pj.get("name") == "website-factory")
+check("P2 plugin manifest names devforge", pj.get("name") == "devforge")
 pa = sorted(f.stem for f in (PL/"agents").glob("*.md"))
-check("P3 plugin has the same 7 agents as the factory", pa == sorted(agents), str(pa))
+check("P3 plugin has the same 7 agents as DevForge", pa == sorted(agents), str(pa))
 ps = sorted(d.name for d in (PL/"skills").iterdir() if d.is_dir())
-check("P4 plugin has the 9 factory skills plus start", ps == sorted(skills_on_disk | {"start"}), str(ps))
+check("P4 plugin has the 9 DevForge skills plus start", ps == sorted(skills_on_disk | {"start"}), str(ps))
 hj = _j.loads((PL/"hooks/hooks.json").read_text())
 hcmd = hj["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
 check("P5 plugin registers protect-records.sh for Write, Edit and Bash, and it is executable", "protect-records.sh" in hcmd and "Bash" in hj["hooks"]["PreToolUse"][0]["matcher"] and _os.access(PL/"hooks/protect-records.sh", _os.X_OK))
-check("P6 plugin hook is identical to the factory hook", (PL/"hooks/protect-records.sh").read_bytes() == (R/".claude/hooks/protect-records.sh").read_bytes())
+check("P6 plugin hook is identical to the DevForge hook", (PL/"hooks/protect-records.sh").read_bytes() == (R/".claude/hooks/protect-records.sh").read_bytes())
 ptext = {f.stem: f.read_text() for f in (PL/"agents").glob("*.md")}
 check("P7 no plugin agent uses frontmatter that plugins ignore (hooks, permissionMode, mcpServers)", not any(re.search(r"^(hooks|permissionMode|mcpServers):", t.split("---")[1], re.M) for t in ptext.values()))
-check("P8 project-manager allowlist names the namespaced agents", "Agent(website-factory:ui-ux-designer" in ptext["project-manager"] and "Agent(ui-ux-designer" not in ptext["project-manager"])
+check("P8 project-manager allowlist names the namespaced agents", "Agent(devforge:ui-ux-designer" in ptext["project-manager"] and "Agent(ui-ux-designer" not in ptext["project-manager"])
 check("P9 no plugin agent may write into the plugin folder", not any("Write only to" in l and "CLAUDE_PLUGIN_ROOT" in l for t in ptext.values() for l in t.splitlines()))
 check("P10 plugin keeps /deployment and /start user-triggered only", all("disable-model-invocation: true" in (PL/"skills"/n/"SKILL.md").read_text() for n in ("deployment", "start")))
 check("P11 plugin keeps the pinned copywriting skill byte-identical", (PL/"skills/copywriting/SKILL.md").read_bytes() == (R/".claude/skills/copywriting/SKILL.md").read_bytes())
 sk = _sp.run([sys.executable, "-I", str(R/"documentation/workflow/check_skills.py"), *[str(PL/"skills"/n) for n in ps]], capture_output=True, text=True)
 check("P12 every plugin skill passes the skill validator", sk.returncode == 0, sk.stdout[-200:])
-check("P13 marketplace lists the plugin", _j.loads((R/".claude-plugin/marketplace.json").read_text())["plugins"][0]["name"] == "website-factory")
+check("P13 marketplace lists the plugin", _j.loads((R/".claude-plugin/marketplace.json").read_text())["plugins"][0]["name"] == "devforge")
 check("P14 plugin ships no settings.json (a plugin cannot enforce permission rules; start merges them)", not (PL/"settings.json").exists())
 
 print(f"PASS {len(passes)}   FAIL {len(fails)}")

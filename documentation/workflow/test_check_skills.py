@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression test for check_skills.py. Standard library only. Works on temp copies; never edits real skills.
 
-Run from the factory root:  python3 -I -m unittest documentation/workflow/test_check_skills.py -v
+Run from the DevForge root:  python3 -I -m unittest documentation/workflow/test_check_skills.py -v
 or:                         python3 -I documentation/workflow/test_check_skills.py
 """
 import importlib.util

@@ -1,6 +1,6 @@
 # Web application template
 
-A starting point for full-stack apps: dashboards, admin areas, booking and management systems. Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and **optional** Supabase (Auth, Postgres with Row Level Security). It follows the factory rules in `.claude/rules/`. For brochure and corporate sites use `templates/corporate-website/` instead.
+A starting point for full-stack apps: dashboards, admin areas, booking and management systems. Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, and **optional** Supabase (Auth, Postgres with Row Level Security). It follows the DevForge rules in `.claude/rules/`. For brochure and corporate sites use `templates/corporate-website/` instead.
 
 **Status:** lint, type-check and production build pass, `npm audit` reports 0 vulnerabilities, and the auth, data and SQL code had an independent read-only security review (one blocker found and fixed: an open redirect). **Not yet verified:** it has never run against a real Supabase project or in a browser, and the SQL migration has been syntax-checked but not executed. Treat the first project built from it as the real test (see "Before you trust it").
 
@@ -21,7 +21,7 @@ A starting point for full-stack apps: dashboards, admin areas, booking and manag
 ## Create a new project from it
 1. Copy this folder to `projects/<client>/`. Never edit the template for one client.
 2. `git init`, then confirm `git check-ignore .env.local` prints the path before the first commit.
-3. Complete stages 1 to 6 of the factory workflow in `docs/` (brief, requirements, architecture including the auth settings, design system, and your approval) **before changing code**.
+3. Complete stages 1 to 6 of the DevForge workflow in `docs/` (brief, requirements, architecture including the auth settings, design system, and your approval) **before changing code**.
 4. `npm ci`, copy `.env.example` to `.env.local`, and fill it in (next section).
 5. Replace the placeholders: `grep -rn "\[\[" src docs`. Rename the project in `package.json`. Mirror the approved design system into `src/app/globals.css`.
 6. Delete what you do not need: the `notes` example (`src/server/notes.ts`, `src/app/(app)/notes/`, `src/app/api/notes/`, `src/components/notes/`, the `notes` table in the migration) and `src/app/setup/`.

@@ -15,7 +15,7 @@ Documentation only. **Nothing here has been run on a real client project, and no
 
 ## Two decisions that carry the design
 1. **Staged production.** Vercel promotes a merge to the production branch automatically by default, which would bypass `/deployment`. Turn off "Auto-assign Custom Production Domains" (a dashboard setting you control) so a merge only builds. The live site then changes only through `vercel promote`, after G5.
-2. **Branch protection is not available on private repositories on a free GitHub plan** (GitHub told us so for the factory repository on 2026-11-30, before it became public on 2026-12-01; client repositories stay private). So the Vercel setting, the PR habit and the permission guardrails carry the weight where protection is missing.
+2. **Branch protection is not available on private repositories on a free GitHub plan** (GitHub told us so for the DevForge repository on 2026-11-30, before it became public on 2026-12-01; client repositories stay private). So the Vercel setting, the PR habit and the permission guardrails carry the weight where protection is missing.
 
 ## Verified facts and where they came from (2026-11-30)
 - Vercel behaviour (auto-promotion, `git.deploymentEnabled`, staged production, Instant Rollback and its plan limits, environment variable scopes and build-time inlining, domains): Vercel documentation pages fetched that day.

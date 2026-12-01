@@ -34,7 +34,7 @@ Approvals cover the named commit or document version only. If the code or scope 
 | 5 | `CLAUDE.md` Deployment section and approval gates | `CLAUDE.md` | Claude deploying on a plain-words request |
 | 6 | **Staged production** (auto-assign of production domains off) | Vercel dashboard (you set it) | A merge or push to `main` changing the live site |
 | 7 | CI has read-only access, no secrets and no deploy step; no Vercel token or deploy hook in GitHub | [templates/ci.yml](templates/ci.yml) | Automation deploying or leaking credentials |
-| 8 | Branch protection on `main` | GitHub (needs a paid plan for private repos) | Direct or unreviewed merges. **Was not available on the factory's repo while it was private (public since 2026-12-01; not yet enabled or verified). Client repos stay private.** |
+| 8 | Branch protection on `main` | GitHub (needs a paid plan for private repos) | Direct or unreviewed merges. **Was not available on DevForge's repo while it was private (public since 2026-12-01; not yet enabled or verified). Client repos stay private.** |
 | 9 | Permission rules that ask before git pushes, merges and `vercel` commands | applied in `.claude/settings.json`, tested live: [permissions-and-enforcement.md](../workflow/permissions-and-enforcement.md) | An unnoticed push or deploy command |
 Layers 6 and 7 are the ones that protect the live site even if a person or tool slips. Layer 9 is a guardrail, not a wall: Claude Code's `Bash(git push *)` rules do not match variants such as `git -C . push` or commands inside `sh -c`, so they must not be the only control.
 
@@ -48,5 +48,5 @@ Layers 6 and 7 are the ones that protect the live site even if a person or tool 
 ## Recording
 Gate record row in `approvals.md`: `row | date | gate | what was approved (documents and commit) | your words, quoted | recorded by`. During `/deployment` the main session records G4 and G5 there too, and the deployment entry in `tasks.md` (step 9) adds mode, commit, URL, checks, approvals and rollback target. A row without your quoted words is not valid.
 
-## What was tested in the factory (without deploying)
+## What was tested in DevForge (without deploying)
 Run `python3 -I documentation/deployment/check_deployment_docs.py`. It reads files and runs only `--help` of the Vercel CLI. It does not log in, link, build or deploy. Its checks and results are summarised in the roadmap. What it cannot show: how GitHub or Vercel behave on a real client project. Both need a first real project and your settings (layers 6 and 8).

@@ -70,7 +70,7 @@ shared: package.json, package-lock.json, tsconfig.json, next.config.ts, next.con
 - The **code-reviewer** owns no files. It reads and reports only.
 - **shared** files: owners add entries only and never remove or rewrite entries they did not add. The PM sequences any two tasks that touch the same shared file.
 - The main session writes `docs/plan/research.md`, `architecture.md` and `copy.md` (stages 2, 2b and 4), and **alone** writes `docs/plan/approvals.md` (the more specific rule beats `docs/plan/**`). No agent may, including the project manager.
-- Work on client projects from the **factory root**: the agents, rules, settings and hook that enforce this live there. Opening a client folder on its own loads none of them.
+- Work on client projects from the **DevForge root**: the agents, rules, settings and hook that enforce this live there. Opening a client folder on its own loads none of them.
 - Tests and QA: only `qa-engineer` writes under `tests/` and `docs/qa/`.
 
 ## Parallel work, cost and models

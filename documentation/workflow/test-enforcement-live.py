@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Live permission tests: real `claude -p` sessions (Haiku, a few cents) in a throwaway project built from this factory's
+"""Live permission tests: real `claude -p` sessions (Haiku, a few cents) in a throwaway project built from this DevForge's
 .claude/ folder. Nothing outside the temp folder is touched; no real client project is used.
 
-Usage (from the factory root):  python3 -I documentation/workflow/test-enforcement-live.py [path-to-claude]
+Usage (from the DevForge root):  python3 -I documentation/workflow/test-enforcement-live.py [path-to-claude]
 Verdicts come from side effects on disk and from permission_denials, never from what the model says.
 Project allow rules and hooks only load in a trusted folder, and a throwaway folder is never trusted, so the same
 allow list and hook registration are passed with --settings (flag settings). ask and deny rules need no trust.
@@ -13,7 +13,7 @@ FACTORY = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file
 CLAUDE = sys.argv[1] if len(sys.argv) > 1 else shutil.which("claude")
 if not CLAUDE:
     sys.exit("claude not found: pass its path as the first argument")
-WORK = tempfile.mkdtemp(prefix="factory-live-")
+WORK = tempfile.mkdtemp(prefix="DevForge-live-")
 PROJ, REMOTE = os.path.join(WORK, "proj"), os.path.join(WORK, "remote.git")
 
 

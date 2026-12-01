@@ -3,7 +3,7 @@
 How every client project uses Git and GitHub, from the first commit to a reviewed merge. Deployment is a separate step: see [vercel-workflow.md](vercel-workflow.md) and [gates-and-safety.md](gates-and-safety.md). Commits, pushes, merges and repository creation are done by the **main session only, and only when you ask for that action**. No specialist agent does any of them.
 
 ## 1. Repository setup (once per client)
-- **One private repository per client project**, containing only `projects/<client>/`'s contents. Never share a repository, deployment, database or credentials between clients. The factory repository ignores `projects/*`, so client code cannot be committed there by accident.
+- **One private repository per client project**, containing only `projects/<client>/`'s contents. Never share a repository, deployment, database or credentials between clients. The DevForge repository ignores `projects/*`, so client code cannot be committed there by accident.
 - Name: `<client>-<project>` (lowercase, hyphens). Create it under the account or organisation the client agreed to. Creating a remote repository is outward-facing: it happens only when you ask (`gh repo create <name> --private --source=. --remote=origin`, no `--push`).
 - Before the first commit:
   1. `git init -b main`
@@ -61,7 +61,7 @@ Recommended repository rules (Settings, Rules or Branches):
 - Block force pushes and branch deletion; require linear history; apply the rules to administrators.
 - Turn on secret scanning and push protection where the plan allows.
 
-**Availability limit, observed 2026-11-30:** on the factory's private repository, GitHub answered "Upgrade to GitHub Pro or make this repository public" when asked for branch protection. Protected branches on private repositories need a paid plan. Check each client repository. (Update 2026-12-01: the factory repository is now public, where branch protection should be available on a free plan. That is not yet enabled or verified.) Where protection is unavailable, the compensating controls are:
+**Availability limit, observed 2026-11-30:** on DevForge's private repository, GitHub answered "Upgrade to GitHub Pro or make this repository public" when asked for branch protection. Protected branches on private repositories need a paid plan. Check each client repository. (Update 2026-12-01: the DevForge repository is now public, where branch protection should be available on a free plan. That is not yet enabled or verified.) Where protection is unavailable, the compensating controls are:
 1. **Vercel staging** (auto-assign production domains off): a bad push to `main` cannot change the live site. This is the control that matters most.
 2. The PR habit, with the main session never pushing to `main` unasked.
 3. Optional local `pre-push` hook that refuses pushes to `main` (copy to `.git/hooks/pre-push`, `chmod +x`):

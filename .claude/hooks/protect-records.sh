@@ -3,7 +3,7 @@
 #
 # Purpose: stop SUBAGENTS (and sessions started with --agent) from writing
 #   1. the approval records (docs/plan/approvals.md in any project), or
-#   2. the factory's control files: everything under .claude/ and .git/, and the root CLAUDE.md.
+#   2. DevForge's control files: everything under .claude/ and .git/, and the root CLAUDE.md.
 # The main session is never hard-blocked (it is the only writer of approvals.md). Its Write/Edit calls are covered by an
 # `ask` permission rule; its Bash commands that write a protected path get a forced prompt from this hook.
 #
@@ -23,13 +23,13 @@ esac
 
 deny() {
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}\n' \
-    "Blocked: agents must not write approval records or factory control files. Report the need to the project manager or main session."
+    "Blocked: agents must not write approval records or DevForge control files. Report the need to the project manager or main session."
   exit 0
 }
 
 ask() {   # main session: force a prompt even in acceptEdits mode (an `ask` permission rule does not cover Bash redirects)
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"%s"}}\n' \
-    "This command writes an approval record or a factory control file. Confirm it is what you want."
+    "This command writes an approval record or a DevForge control file. Confirm it is what you want."
   exit 0
 }
 
@@ -56,9 +56,9 @@ normalize() {
   lower "$out"
 }
 
-# Scope: act only inside a factory-managed folder, so the hook is safe to enable globally as a plugin.
+# Scope: act only inside a DevForge-managed folder, so the hook is safe to enable globally as a plugin.
 #   - a client project folder that has docs/plan/ (plugin mode), or
-#   - the factory root itself (.claude/agents and documentation/workflow both exist).
+#   - the DevForge root itself (.claude/agents and documentation/workflow both exist).
 # Anywhere else it does nothing, whoever the agent is.
 if [ ! -d "$root/docs/plan" ] && { [ ! -d "$root/.claude/agents" ] || [ ! -d "$root/documentation/workflow" ]; }; then
   exit 0

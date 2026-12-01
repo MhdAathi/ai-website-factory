@@ -1,6 +1,6 @@
 # <Client name>: project instructions
 
-Loads when working in this folder. It overrides defaults in the factory `CLAUDE.md`, but never the security rules.
+Loads when working in this folder. It overrides defaults in DevForge `CLAUDE.md`, but never the security rules.
 
 ## Project
 - Client: [[name]]. Type: web application. Production URL: [[url]].

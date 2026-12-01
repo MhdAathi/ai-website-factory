@@ -8,7 +8,7 @@ DevForge is an AI-powered development system that coordinates specialised AI age
 
 You keep DevForge in one place and use it on any number of client projects. Each client project lives in its own folder and its own Git repository.
 
-![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-website--factory%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-MIT-green)
+![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-devforge%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-MIT-green)
 
 > **Status:** DevForge passes all of its own checks and is ready for a controlled pilot. It has **not yet been run end to end on a real client project**, and parts of the QA and deployment workflow have never run against real services. See [Roadmap](#roadmap-and-status).
 
@@ -90,7 +90,7 @@ The actual features always depend on each project's requirements. The guidance p
 - **Templates:** [`templates/corporate-website/`](templates/corporate-website/) and [`templates/web-application/`](templates/web-application/).
 - **Guardrails:** `.claude/settings.json` (permission rules) and a hook that stops agents from writing approval records.
 - **Validation:** Python checkers and shell tests under `documentation/`.
-- **Plugin:** [`plugins/website-factory/`](plugins/website-factory/) packages all of the above so it runs in a client folder, with the `/website-factory:start` command.
+- **Plugin:** [`plugins/devforge/`](plugins/devforge/) packages all of the above so it runs in a client folder, with the `/devforge:start` command.
 
 ## How it works
 The Project Manager coordinates the specialists. You approve at defined checkpoints.
@@ -107,7 +107,7 @@ The Project Manager coordinates the specialists. You approve at defined checkpoi
 | 8 | Functional, responsive and accessibility testing | qa-engineer | QA report, bug list |
 | 9 | Code, security and SEO review | code-reviewer, seo-specialist | review report, SEO audit |
 | 10 | **Your final approval (G3)** | you | recorded in `plan/approvals.md` |
-| 11 | Deployment | main session via `/website-factory:deployment` | deployment notes |
+| 11 | Deployment | main session via `/devforge:deployment` | deployment notes |
 
 Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repeated. The "main session" is your own Claude Code conversation: it does research, architecture and small fixes, and it is the **only** writer of approval records. The full playbook is in [`documentation/agent-workflow.md`](documentation/agent-workflow.md).
 
@@ -120,21 +120,21 @@ Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repe
 | **A Claude account with Claude Code access** | Sign in with `claude` the first time |
 | **Git** | To clone DevForge and to manage client repositories |
 | **Python 3.9 or newer** | Only to run DevForge's own checks. Nothing needs `pip install` |
-| **Internet access to GitHub** | The repository is public: https://github.com/MhdAathi/ai-website-factory |
+| **Internet access to GitHub** | The repository is public: https://github.com/MhdAathi/devforge |
 
 ### Needed when you build a project
 | Need | Notes |
 |---|---|
 | **Node.js 22** and **npm** | The web application template requires Node 22 or newer. The corporate template requires 20.9 or newer |
 | **A GitHub account** | When a client project gets its own remote repository |
-| **A Vercel account** | Only for deploying through `/website-factory:deployment` |
+| **A Vercel account** | Only for deploying through `/devforge:deployment` |
 | **A Supabase project** | Only for projects with a database or accounts |
 
 ### Optional
 VS Code with the Claude Code extension is the recommended editor, but not required. DevForge is tested on **macOS**. Windows is not tested (see [Troubleshooting](#troubleshooting)).
 
 ## Installation
-> **Names.** The product is called DevForge. For compatibility with existing installations, the GitHub repository (`ai-website-factory`), the plugin (`website-factory`) and its commands (`/website-factory:start`, `/website-factory:deployment`) keep their original technical names for now. Use them exactly as written below.
+> **Names.** The product, the GitHub repository (`MhdAathi/devforge`), the plugin (`devforge`) and its commands (`/devforge:start`, `/devforge:deployment`) all use the name DevForge. Older installations of this project used the plugin name `website-factory`; see [Upgrading from website-factory](#upgrading-from-website-factory).
 
 DevForge has two parts: the **source repository** (this one) and the **plugin** that you install into your own Claude Code. Cloning the repository does **not** install the plugin. You never build client websites inside this repository.
 
@@ -146,11 +146,11 @@ claude --version      # must print 2.1.325 or newer
 **2. Clone DevForge.** Any location works. This example uses `~/Documents`:
 ```bash
 cd ~/Documents
-git clone https://github.com/MhdAathi/ai-website-factory.git
-cd ai-website-factory
+git clone https://github.com/MhdAathi/devforge.git
+cd devforge
 ```
 
-**3. Register DevForge as a plugin marketplace.** Run this from inside the cloned folder. It adds a marketplace named `website-factory` from the local path:
+**3. Register DevForge as a plugin marketplace.** Run this from inside the cloned folder. It adds a marketplace named `devforge` from the local path:
 ```bash
 claude plugin marketplace add "$(pwd)"
 ```
@@ -158,32 +158,45 @@ On Windows PowerShell, use `claude plugin marketplace add "$PWD"` (untested, see
 
 **4. Install the plugin** for your user, so it is available in every folder:
 ```bash
-claude plugin install website-factory@website-factory --scope user
+claude plugin install devforge@devforge --scope user
 ```
 The plugin loads from the cloned folder in place. If you move or delete the clone, the plugin stops working. If you pull new changes, restart Claude Code (or run `/reload-plugins`).
 
 **5. Verify it loaded.**
-- In a terminal: `claude plugin list` should show `website-factory@website-factory`, version `0.1.0`, scope `user`, status enabled. *(Verified.)*
-- In a new Claude Code session in any folder, the seven `website-factory:*` agents and the commands `/website-factory:start` and `/website-factory:deployment` (plus the other skills) should be available. *(Verified by reading the session's agent and command lists.)*
-- Optional, by eye: type `/website-factory:` to see the command list, and run `/agents` to see the agents. *(Not tested: these screens were not inspected.)*
+- In a terminal: `claude plugin list` should show `devforge@devforge`, version `0.1.0`, scope `user`, status enabled. *(Verified.)*
+- In a new Claude Code session in any folder, the seven `devforge:*` agents and the commands `/devforge:start` and `/devforge:deployment` (plus the other skills) should be available. *(Verified by reading the session's agent and command lists.)*
+- Optional, by eye: type `/devforge:` to see the command list, and run `/agents` to see the agents. *(Not tested: these screens were not inspected.)*
 
 Verified on macOS with Claude Code 2.1.332, installing from a local path. Installing from a fresh clone on a second machine, and installing straight from the GitHub repository instead of a local path, are **not tested**.
 
 **6. Optional: run DevForge's own checks** from the repository folder (see [Checking DevForge itself](#checking-devforge-itself)).
 
+### Upgrading from website-factory
+Earlier versions used the plugin name `website-factory` and the repository name `ai-website-factory` (GitHub redirects the old URL). Commands change from `/website-factory:*` to `/devforge:*`. In your existing clone:
+```bash
+claude plugin uninstall website-factory@website-factory
+claude plugin marketplace remove website-factory
+git remote set-url origin https://github.com/MhdAathi/devforge.git
+git pull
+claude plugin marketplace add "$(pwd)"
+claude plugin install devforge@devforge --scope user
+```
+Then restart any open Claude Code window. The plugin steps were run this way on macOS. `git pull` on an old clone was not tested. The Impeccable cache moved to `~/.cache/devforge/`; the old `~/.cache/ai-website-factory/` can be deleted.
+
+### Removing the plugin
 To remove the plugin later:
 ```bash
-claude plugin uninstall website-factory
-claude plugin marketplace remove website-factory
+claude plugin uninstall devforge
+claude plugin marketplace remove devforge
 ```
 
 ## Starting DevForge
 Always start from the **client project folder**, never from the DevForge repository.
 
 ```
-/website-factory:start
+/devforge:start
 ```
-Optionally name a template: `/website-factory:start corporate-website` or `/website-factory:start web-application`.
+Optionally name a template: `/devforge:start corporate-website` or `/devforge:start web-application`.
 
 What it does:
 1. Checks that the open folder is a client folder. If you opened the DevForge repository, it tells you to open the client folder instead, and stops.
@@ -192,7 +205,7 @@ What it does:
 4. **Asks** before merging DevForge's permission rules into the project's `.claude/settings.json` (a plugin cannot ship permission rules itself), and offers one read-only rule for the plugin's files.
 5. Reports the current stage and the next step.
 
-Then tell Claude about the project, and ask it to use the `website-factory:project-manager` agent to plan the work.
+Then tell Claude about the project, and ask it to use the `devforge:project-manager` agent to plan the work.
 
 ## Your first website project
 
@@ -206,7 +219,7 @@ git init
 
 **Step 3. Open Claude Code** in that folder (the Claude Code panel, or run `claude` in the terminal).
 
-**Step 4. Start DevForge:** `/website-factory:start`. Choose a template when asked.
+**Step 4. Start DevForge:** `/devforge:start`. Choose a template when asked.
 
 **Step 5. Describe the client's business and requirements:** who they are, who the visitors are, what the site must achieve, the pages and features you expect, brand material, deadline and budget.
 
@@ -218,12 +231,12 @@ git init
 
 **Step 9. Review the implementation and test results.** Read the QA report, bug list, code review and SEO audit. Fixes go back to the owning agent.
 
-**Step 10. Approve, then deploy.** When everything is clean, give your final approval (**G3**). Then type `/website-factory:deployment`. It deploys a **preview** first. Production needs a separate, explicit confirmation.
+**Step 10. Approve, then deploy.** When everything is clean, give your final approval (**G3**). Then type `/devforge:deployment`. It deploys a **preview** first. Production needs a separate, explicit confirmation.
 
 DevForge is the reusable system; each client website is a separate project with its own folder, documents, `.env` and Git repository. Client data is never copied between projects.
 
 ## Example prompts
-Use these after `/website-factory:start`.
+Use these after `/devforge:start`.
 
 ```text
 Start a new corporate website project for a construction company called Ridgeline Builders.
@@ -263,7 +276,7 @@ You stay in control.
 - **Five gates.** G1 approval to build, G2 major scope change, G3 final approval, G4 preview deployment, G5 production deployment. Details in [`documentation/workflow/approval-gates.md`](documentation/workflow/approval-gates.md).
 - **Only you approve, in your own words.** An agent's sign-off, a passing test or a review verdict is never an approval. The main session records your reply, quoted, in `docs/plan/approvals.md`.
 - **Scope changes need approval.** After G1, a new page, feature, integration, role, data model or hosting target needs your yes before work starts.
-- **Deployment only through `/website-factory:deployment`.** You type it. It defaults to preview, and production needs its own confirmation even if you passed `production`.
+- **Deployment only through `/devforge:deployment`.** You type it. It defaults to preview, and production needs its own confirmation even if you passed `production`.
 - **No automatic pushes or deploys.** No agent, hook or schedule may deploy or push to a production branch.
 - **Secrets stay out of the repository.** Secret values are never read, printed or committed.
 - **Guardrails, not a wall.** Permission rules and a hook block agents from writing approval records and from risky commands. Obfuscated commands can still slip past them, so approvals rest on you, not on the hook alone. See [`documentation/workflow/permissions-and-enforcement.md`](documentation/workflow/permissions-and-enforcement.md).
@@ -271,7 +284,7 @@ You stay in control.
 ## Reusing DevForge
 - **Another laptop:** repeat [Installation](#installation) on that machine. The plugin is installed per Claude Code environment, not stored in the repository.
 - **Another Claude account:** that account needs Claude Code access and access to the repository, then repeats the installation in its own Claude Code.
-- **Many client projects:** keep one DevForge clone and one folder and repository per client. `/website-factory:start` works in whichever client folder is open.
+- **Many client projects:** keep one DevForge clone and one folder and repository per client. `/devforge:start` works in whichever client folder is open.
 - **A team:** each member clones the repository and installs the plugin. Agree on who may record approvals (the person running the main session). Shared improvements go through the DevForge repository, not into client projects.
 
 ## Checking DevForge itself
@@ -294,17 +307,17 @@ Details: [`documentation/workflow/README.md`](documentation/workflow/README.md).
 | Problem | What to try |
 |---|---|
 | **Plugin not appearing** | Run `claude plugin list`. If missing, repeat steps 3 and 4 of the installation. Restart Claude Code or run `/reload-plugins` |
-| **`/website-factory:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable website-factory`. Check the clone still exists at the path you registered |
-| **Agents not loading** | Run `/agents`. If the `website-factory:*` agents are missing, restart Claude Code and re-check `claude --version` |
-| **Skills not loading** | Type `/website-factory:` and look for the nine skills. |
+| **`/devforge:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable devforge`. Check the clone still exists at the path you registered |
+| **Agents not loading** | Run `/agents`. If the `devforge:*` agents are missing, restart Claude Code and re-check `claude --version` |
+| **Skills not loading** | Type `/devforge:` and look for the nine skills. |
 | **Outdated or wrong Claude Code** | `claude --version` must be 2.1.325 or newer. An old global install on your `PATH` (we saw 2.1.3) fails with model errors and ignores plugin hooks. Update it, or run the VS Code extension's binary instead |
-| **Permission prompts for plugin files** | Accept the read-only rule `/website-factory:start` offers, or answer each prompt. Declining the permission rules leaves only the hook and the agents' instructions as guardrails |
-| **Client folder not recognised** | `/website-factory:start` stops if it sees `.claude/agents` and `documentation/workflow` (you opened the DevForge repository). Open the client folder. The hook only acts in folders that have `docs/plan/`, which `/website-factory:start` creates |
+| **Permission prompts for plugin files** | Accept the read-only rule `/devforge:start` offers, or answer each prompt. Declining the permission rules leaves only the hook and the agents' instructions as guardrails |
+| **Client folder not recognised** | `/devforge:start` stops if it sees `.claude/agents` and `documentation/workflow` (you opened the DevForge repository). Open the client folder. The hook only acts in folders that have `docs/plan/`, which `/devforge:start` creates |
 | **Windows** | The plugin's hook is a Bash script, and DevForge is tested on macOS only. On Windows, use WSL or Git Bash, and treat the setup as untested |
 
 ## Project structure
 ```
-ai-website-factory/  (the DevForge repository; the repository and plugin keep their original technical names)
+devforge/                  the DevForge repository
 ├── CLAUDE.md                  root instructions: workflow, agents, approvals, client isolation
 ├── .claude/
 │   ├── agents/                the seven agent definitions
@@ -313,7 +326,7 @@ ai-website-factory/  (the DevForge repository; the repository and plugin keep th
 │   ├── hooks/                 protect-records.sh (guards approval records)
 │   └── settings.json          permission rules for working in DevForge itself
 ├── .claude-plugin/            marketplace.json, so DevForge can be installed as a plugin
-├── plugins/website-factory/   the generated plugin (never edit by hand)
+├── plugins/devforge/   the generated plugin (never edit by hand)
 ├── templates/
 │   ├── corporate-website/     Next.js starter for brochure and business sites
 │   └── web-application/       Next.js + Supabase starter for apps and dashboards
@@ -335,13 +348,13 @@ The detailed list is in [`documentation/roadmap.md`](documentation/roadmap.md), 
 - Both starter templates, built on pinned versions with lockfiles. Lint, type-check and production build pass, and `npm audit` reported no vulnerabilities at the last check.
 - Workflow, approval gates G1 to G5, QA framework, and GitHub and Vercel deployment documents.
 - Permission rules and the approval-record hook, tested offline and live on Claude Code 2.1.332.
-- The `website-factory` plugin with `/website-factory:start`, tested live in throwaway client folders.
+- The `devforge` plugin with `/devforge:start`, tested live in throwaway client folders.
 - A vetted frontend library catalogue, 19 motion and interaction principles, and wider standards for site types, data, security, QA, SEO and handover.
 
 **Not yet done**
 - The workflow has not run end to end on a real client project. This is the next step (a pilot).
 - Browser and device tests have not been run on a real project, and the Supabase migration, authentication flow and two-user authorisation test have never run against a real database.
-- `/website-factory:deployment`, Vercel staged production, rollback and CI have never run against real services.
+- `/devforge:deployment`, Vercel staged production, rollback and CI have never run against real services.
 - Contact-form email delivery must be chosen per project, because the template sends no email in production.
 
 Treat the current state as ready for a **controlled pilot**, not yet for regular client projects.

@@ -12,7 +12,7 @@ report() { if [ "$1" = PASS ]; then pass=$((pass+1)); else fail=$((fail+1)); fi;
 
 echo "== Hook tests (offline)"
 TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
-P=$TMPD/proj; mkdir -p "$P/docs/plan"          # a factory-managed folder: the hook only acts where docs/plan exists
+P=$TMPD/proj; mkdir -p "$P/docs/plan"          # a DevForge-managed folder: the hook only acts where docs/plan exists
 OTHER=$TMPD/other-project; mkdir -p "$OTHER"   # any other project: the hook must stay out of the way
 hook() { printf '%s' "$1" | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"; }
 t() { # name expected(deny|allow) json
@@ -34,7 +34,7 @@ t "subagent edits a normal source file" allow "$(W "$A" Edit $P/src/app/page.tsx
 t "subagent edits .claude/settings.json" deny "$(W "$A" Edit $P/.claude/settings.json)"
 t "subagent writes .claude/agents/x.md (relative)" deny "$(W "$A" Write .claude/agents/x.md)"
 t "subagent edits the hook script itself" deny "$(W "$A" Write $P/.claude/hooks/protect-records.sh)"
-t "subagent edits the factory root CLAUDE.md" deny "$(W "$A" Edit $P/CLAUDE.md)"
+t "subagent edits the DevForge root CLAUDE.md" deny "$(W "$A" Edit $P/CLAUDE.md)"
 t "subagent edits a client project's CLAUDE.md (PM owns it)" allow "$(W "$A" Edit $P/projects/acme/CLAUDE.md)"
 t "subagent writes into .git/hooks" deny "$(W "$A" Write $P/.git/hooks/pre-commit)"
 t "subagent NotebookEdit on the approvals path" deny '{'"$A"'"tool_name":"NotebookEdit","tool_input":{"notebook_path":"'$P'/docs/plan/approvals.md"}}'
@@ -61,10 +61,10 @@ t "agent: listing .claude/ with a /dev/null redirect is allowed" allow "$(B "$A$
 t "agent: redirect into approvals.md is still denied with a transcript_path" deny "$(B "$A$TP" 'echo x >> docs/plan/approvals.md')"
 t "main: python3 script is not prompted" allow "$(B "$TP" 'python3 -I documentation/workflow/check_skills.py')"
 t "main: redirect into approvals.md is still asked with a transcript_path" ask "$(B "$TP" 'echo x >> docs/plan/approvals.md')"
-# Scope: with the plugin enabled globally the hook runs in every project, so it must do nothing outside factory folders.
+# Scope: with the plugin enabled globally the hook runs in every project, so it must do nothing outside DevForge folders.
 hook_other() { printf '%s' "$1" | CLAUDE_PROJECT_DIR=$OTHER /bin/bash "$HOOK"; }
-out=$(hook_other "$(W "$A" Write $OTHER/docs/plan/approvals.md)"); [ -z "$out" ] && report PASS "scope: agent in an unrelated project is not blocked [allow]" || report FAIL "scope: hook acted outside a factory folder"
-out=$(hook_other "$(W "$A" Write $OTHER/CLAUDE.md)"); [ -z "$out" ] && report PASS "scope: unrelated project CLAUDE.md is not protected [allow]" || report FAIL "scope: hook acted outside a factory folder"
+out=$(hook_other "$(W "$A" Write $OTHER/docs/plan/approvals.md)"); [ -z "$out" ] && report PASS "scope: agent in an unrelated project is not blocked [allow]" || report FAIL "scope: hook acted outside a DevForge folder"
+out=$(hook_other "$(W "$A" Write $OTHER/CLAUDE.md)"); [ -z "$out" ] && report PASS "scope: unrelated project CLAUDE.md is not protected [allow]" || report FAIL "scope: hook acted outside a DevForge folder"
 t "KNOWN LIMIT: Bash with a variable-built path is not caught" allow "$(B "$A" 'f=appro; echo x > docs/plan/${f}vals.md')"
 out=$(printf 'not json at all' | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"); [ -z "$out" ] && report PASS "garbage input is ignored (fails open)" || report FAIL "garbage input produced output"
 out=$(printf '' | CLAUDE_PROJECT_DIR=$P /bin/bash "$HOOK"); [ -z "$out" ] && report PASS "empty input is ignored (fails open)" || report FAIL "empty input produced output"

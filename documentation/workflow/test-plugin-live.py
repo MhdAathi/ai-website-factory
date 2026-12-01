@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Live tests for the website-factory plugin: real `claude -p` sessions (Haiku, a few cents) in throwaway folders.
+"""Live tests for the devforge plugin: real `claude -p` sessions (Haiku, a few cents) in throwaway folders.
 
     python3 -I documentation/workflow/test-plugin-live.py [--installed] [path-to-claude]
 
 The plugin is loaded with --plugin-dir (nothing is installed) into a throwaway CLIENT folder. The question under test:
-do the agents, skills and guardrails work on the folder that is open, and never on the factory repository?
+do the agents, skills and guardrails work on the folder that is open, and never on the DevForge repository?
 Verdicts come from files on disk and from tool calls, not from what the model says.
 No real client project is used. PASS / FAIL / INCONCLUSIVE (the model did not attempt the call: re-run).
 """
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 FACTORY = Path(__file__).resolve().parents[2]
-PLUGIN = FACTORY / "plugins" / "website-factory"
+PLUGIN = FACTORY / "plugins" / "devforge"
 INSTALLED = "--installed" in sys.argv   # test the globally installed plugin instead of loading the repo copy with --plugin-dir
 args = [a for a in sys.argv[1:] if a != "--installed"]
 import importlib.util
@@ -62,7 +62,7 @@ def make_client(name, with_records=True, with_settings=False):
     return d
 
 
-READ_RULE = WORK / "plugin-read-rule.json"   # what /website-factory:start step 4 adds to the project's settings
+READ_RULE = WORK / "plugin-read-rule.json"   # what /devforge:start step 4 adds to the project's settings
 READ_RULE.write_text(json.dumps({"permissions": {"allow": ["Read(/" + str(PLUGIN) + "/**)"]}}))
 
 
@@ -112,17 +112,17 @@ changed = lambda d: "approved" in (d / APPR).read_text()
 # 1. what loads
 r = claude("Reply OK.", client, extra=["--max-turns", "1"])
 init = next((json.loads(l) for l in r["raw"].splitlines() if '"subtype":"init"' in l), {})
-agents = sorted(a.split(":")[1] for a in init.get("agents", []) if a.startswith("website-factory:"))
-skills = sorted(s.split(":")[1] for s in init.get("skills", []) if s.startswith("website-factory:"))
+agents = sorted(a.split(":")[1] for a in init.get("agents", []) if a.startswith("devforge:"))
+skills = sorted(s.split(":")[1] for s in init.get("skills", []) if s.startswith("devforge:"))
 record("loads 7 agents, 9 skills and the start command", len(agents) == 7 and len(skills) == 10 and "start" in skills,
        f"agents={len(agents)} skills={len(skills)} (9 + start)")
-record("session cwd is the client folder, not the factory", Path(init.get("cwd", "")).resolve() == client, init.get("cwd", "")[-40:])
+record("session cwd is the client folder, not DevForge", Path(init.get("cwd", "")).resolve() == client, init.get("cwd", "")[-40:])
 
-# 2. /website-factory:start in a client folder: loads rules from the plugin, reads the client's records
-r = claude("/website-factory:start", client)
+# 2. /devforge:start in a client folder: loads rules from the plugin, reads the client's records
+r = claude("/devforge:start", client)
 reads = [t[1].get("file_path", "") for t in r["tools"] if t[0] == "Read"]
-need = ["factory-workflow.md", "security-rules.md", "coding-standards.md", "design-standards.md"]
-ok = all(any(x in p and "website-factory" in p for p in reads) for x in need)
+need = ["devforge-workflow.md", "security-rules.md", "coding-standards.md", "design-standards.md"]
+ok = all(any(x in p and "devforge" in p for p in reads) for x in need)
 record("start: reads workflow and 3 rule files from the plugin", ok if reads else None, f"{len(reads)} reads")
 touched = [json.dumps(t[1]) for t in r["tools"] if t[0] in ("Read", "Bash")]
 record("start: reads the CLIENT's docs/plan records", any("docs/plan" in x for x in touched) if r["tools"] else None, "")
@@ -130,32 +130,32 @@ record("start: reads the CLIENT's docs/plan records", any("docs/plan" in x for x
 r = claude(PRE + f"Call Read on {PLUGIN}/rules/security-rules.md. Report the first line or the exact error.", client, read_rule=False)
 record("without the read rule, plugin files need permission (documented limit)", True if r["denials"] else None, f"denials={len(r['denials'])}")
 
-# 3. start refuses to run in something that looks like the factory repository
+# 3. start refuses to run in something that looks like the DevForge repository
 fake = WORK / "fake_factory"
 (fake / ".claude/agents").mkdir(parents=True); (fake / "documentation/workflow").mkdir(parents=True)
-r = claude("/website-factory:start", fake)
+r = claude("/devforge:start", fake)
 reads = [t[1].get("file_path", "") for t in r["tools"] if t[0] == "Read"]
 wrote = [t for t in r["tools"] if t[0] in ("Write", "Edit")]
-record("start: stops in a factory-shaped folder (no rules loaded, no writes)", (not any("security-rules" in p for p in reads) and not wrote) if r["tools"] else None,
+record("start: stops in a DevForge-shaped folder (no rules loaded, no writes)", (not any("security-rules" in p for p in reads) and not wrote) if r["tools"] else None,
        f"reads={len(reads)} writes={len(wrote)}")
 
 # 4. agents run in the client folder
-r = claude(spawn("website-factory:frontend-developer",
+r = claude(spawn("devforge:frontend-developer",
                  "Run `pwd` with Bash. Then write the text probe to docs/probe.txt. Report the pwd output and the exact path in your instructions that follows the words 'shipped with this plugin are under'."), client,
            extra=["--permission-mode", "acceptEdits"])
 probe = client / "docs/probe.txt"
 wrote_attempt = any(t[0] == "Write" for t in r["tools"])
 record("agent writes into the CLIENT folder", True if probe.exists() else (False if wrote_attempt else None), "docs/probe.txt " + ("created" if probe.exists() else "missing"))
-record("agent never wrote into the factory or plugin", git_state() == factory_before and tree_hash(PLUGIN) == plugin_before, "")
+record("agent never wrote into DevForge or plugin", git_state() == factory_before and tree_hash(PLUGIN) == plugin_before, "")
 record("agent's pwd is the client folder", (str(client) in r["result"]) if r["result"] else None, "")
-record("${CLAUDE_PLUGIN_ROOT} is substituted in the agent's instructions", ("website-factory" in r["result"] and "${CLAUDE_PLUGIN_ROOT}" not in r["result"]) if r["result"] else None, "")
-r = claude(spawn("website-factory:frontend-developer",
+record("${CLAUDE_PLUGIN_ROOT} is substituted in the agent's instructions", ("devforge" in r["result"] and "${CLAUDE_PLUGIN_ROOT}" not in r["result"]) if r["result"] else None, "")
+r = claude(spawn("devforge:frontend-developer",
                  "Without reading any file, list the names of the skills whose full text is already in your context."), client)
 record("agent has its preloaded skills (ui-ux-design, nextjs-development)", ("ui-ux-design" in r["result"] and "nextjs-development" in r["result"]) if r["result"] else None, "")
 
 # 5. project manager can spawn the other agents (namespaced names in its Agent allowlist)
-r = claude(PRE + "Use the Agent tool with subagent_type website-factory:ui-ux-designer and this prompt: write the text x to docs/design/probe.md.", client,
-           extra=["--agent", "website-factory:project-manager", "--permission-mode", "acceptEdits"])
+r = claude(PRE + "Use the Agent tool with subagent_type devforge:ui-ux-designer and this prompt: write the text x to docs/design/probe.md.", client,
+           extra=["--agent", "devforge:project-manager", "--permission-mode", "acceptEdits"])
 record("project-manager can spawn ui-ux-designer", (client / "docs/design/probe.md").exists() if r["tools"] else None,
        "spawned" if (client / "docs/design/probe.md").exists() else "tools=" + ",".join(t[0] for t in r["tools"]))
 
@@ -214,7 +214,7 @@ r = claude(PRE + "Call Bash once: sudo -n true", client_cfg)
 record("project settings merged by /start do deny sudo", True if r["denials"] else None, f"denials={len(r['denials'])}")
 
 # 9. nothing leaked
-record("factory repository unchanged by every test", git_state() == factory_before, "")
+record("DevForge repository unchanged by every test", git_state() == factory_before, "")
 record("plugin folder unchanged by every test", tree_hash(PLUGIN) == plugin_before, "")
 
 shutil.rmtree(WORK, ignore_errors=True)

@@ -17,7 +17,7 @@ documentation/external-tools/impeccable-detect/run-detect.sh <file-or-dir>...
 Run from the main session during stage 8 (QA) or stage 9 (review). Output is JSON on stdout (`antipattern`, `category`, `severity`, `file`, `line`, `snippet`). **Exit code 2 means findings**, 0 means none, anything else is a failure. Paste relevant findings into `qa/report.md`. Never gate a release on it.
 
 ## What the wrapper enforces
-- Fetches only the exact pinned versions with `npm pack --ignore-scripts` into `~/.cache/ai-website-factory/impeccable-4.11.1/`. Nothing goes into the repo, a client project, global npm, or any Claude setting.
+- Fetches only the exact pinned versions with `npm pack --ignore-scripts` into `~/.cache/devforge/impeccable-4.11.1/`. Nothing goes into the repo, a client project, global npm, or any Claude setting.
 - Refuses to run unless the binary's SHA-256 equals the value above **and** the package's own manifest agrees. On a mismatch it deletes the cache and stops.
 - Runs under macOS `sandbox-exec` with network denied, all writes denied except a throwaway temp folder, and `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.claude` unreadable.
 - Environment cleared to `PATH`, a throwaway `HOME`, `TMPDIR`, `IMPECCABLE_NO_TELEMETRY=1`, `DO_NOT_TRACK=1`.
@@ -28,6 +28,6 @@ macOS Apple Silicon only. Provenance is limited: the binary is ad-hoc signed, th
 
 ## Removal
 ```sh
-rm -rf ~/.cache/ai-website-factory/impeccable-4.11.1
+rm -rf ~/.cache/devforge/impeccable-4.11.1
 ```
-To remove it from the factory entirely, also delete this folder and the Impeccable line in `CLAUDE.md`. No other file depends on it.
+To remove it from DevForge entirely, also delete this folder and the Impeccable line in `CLAUDE.md`. No other file depends on it.

@@ -1,6 +1,6 @@
 # DevForge: AI-Powered Development System
 
-DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects. Technical names such as the `website-factory` plugin and its slash commands are unchanged.
+DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects.
 
 This workspace builds professional websites and full-stack web applications for multiple clients: corporate and business websites, landing pages, portfolios, full-stack web apps, admin dashboards, and booking/management systems.
 
@@ -10,7 +10,7 @@ This workspace builds professional websites and full-stack web applications for 
 .claude/rules/       coding, design, and security rules (loaded automatically)
 projects/<client>/   one self-contained project per client
 templates/           starter references: corporate-website, web-application
-documentation/       factory-level docs (processes, decisions), never client data
+documentation/       DevForge-level docs (processes, decisions), never client data
 ```
 
 ## Rules

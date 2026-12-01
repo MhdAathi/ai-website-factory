@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build plugins/website-factory/ from the factory sources. Standard library only, Python 3.9+.
+"""Build plugins/devforge/ from the DevForge sources. Standard library only, Python 3.9+.
 
     python3 -I documentation/workflow/build-plugin.py           regenerate the plugin
     python3 -I documentation/workflow/build-plugin.py --check   exit 1 if the plugin differs from its sources
@@ -21,12 +21,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLUGIN = ROOT / "plugins" / "website-factory"
+PLUGIN = ROOT / "plugins" / "devforge"
 HAND_WRITTEN = {".claude-plugin/plugin.json", "hooks/hooks.json", "skills/start/SKILL.md", "README.md"}
 GENERATED_DIRS = ["agents", "rules", "workflow", "documentation", "templates", "hooks", "skills"]
 SKIP_NAMES = {"__pycache__", "node_modules", ".next", ".DS_Store", "evals"}
 REWRITE = re.compile(r"(?<![\w./}-])(documentation|templates)/")
-# documentation shipped with the plugin (everything else, such as audits and pilots, stays in the factory)
+# documentation shipped with the plugin (everything else, such as audits and pilots, stays in DevForge)
 DOC_FILES = ["agent-workflow.md"]
 DOC_TREES = ["workflow", "qa", "deployment"]
 DOC_SKIP = {"check_workflow.py", "check_qa_docs.py", "check_deployment_docs.py", "check_skills.py", "test_check_skills.py",
@@ -43,7 +43,7 @@ PLUGIN_NOTE = """
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
 Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...`, `${{CLAUDE_PLUGIN_ROOT}}/templates/...` or `${{CLAUDE_PLUGIN_ROOT}}/skills/...`.
-Before you start, read the factory rules for your work: {rules}. Never write in the plugin folder.
+Before you start, read the DevForge rules for your work: {rules}. Never write in the plugin folder.
 """
 WORKFLOW_NOTE = """> **Plugin mode.** This is DevForge's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
 > The open folder is the client project: read `projects/<client>/` as the open folder, `.claude/agents` and `.claude/rules` as the plugin's `agents/` and `rules/`.
@@ -77,7 +77,7 @@ def copy_tree(src, dst, only_suffix=None, rewrite_md=False, skip=()):
             continue
         out = dst / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        if rewrite_md and p.name == "SKILL.md":   # only bodies Claude Code substitutes; references and assets keep factory paths (agents map them)
+        if rewrite_md and p.name == "SKILL.md":   # only bodies Claude Code substitutes; references and assets keep DevForge paths (agents map them)
             out.write_text(rewrite(p.read_text(encoding="utf-8")), encoding="utf-8")
         else:
             shutil.copy2(p, out)
@@ -89,21 +89,21 @@ def build(dest):
         text = rewrite(f.read_text(encoding="utf-8")).rstrip("\n") + "\n"
         # plugin agents are namespaced, so the project manager's Agent(...) allowlist must name them that way
         text = re.sub(r"^(tools: .*?)Agent\(([^)]*)\)",
-                      lambda m: m.group(1) + "Agent(" + ", ".join("website-factory:" + a.strip() for a in m.group(2).split(",")) + ")",
+                      lambda m: m.group(1) + "Agent(" + ", ".join("devforge:" + a.strip() for a in m.group(2).split(",")) + ")",
                       text, count=1, flags=re.M)
         rules = ", ".join(f"`${{CLAUDE_PLUGIN_ROOT}}/rules/{r}.md`" for r in RULES_FOR[f.stem])
         (dest / "agents").mkdir(parents=True, exist_ok=True)
         (dest / "agents" / f.name).write_text(text + PLUGIN_NOTE.format(rules=rules), encoding="utf-8")
-    # skills (the hand-written start skill is added separately); evals stay in the factory
+    # skills (the hand-written start skill is added separately); evals stay in DevForge
     copy_tree(ROOT / ".claude/skills", dest / "skills", rewrite_md=True)
     # rules and workflow
     copy_tree(ROOT / ".claude/rules", dest / "rules")
     (dest / "workflow").mkdir(parents=True, exist_ok=True)
-    (dest / "workflow/factory-workflow.md").write_text(
+    (dest / "workflow/devforge-workflow.md").write_text(
         WORKFLOW_NOTE + rewrite((ROOT / "CLAUDE.md").read_text(encoding="utf-8")), encoding="utf-8")
     cfg = json.loads((ROOT / ".claude/settings.json").read_text())
     perm = cfg["permissions"]
-    perm["allow"] = [r for r in perm["allow"] if "documentation/" not in r]  # those checkers exist only in the factory
+    perm["allow"] = [r for r in perm["allow"] if "documentation/" not in r]  # those checkers exist only in DevForge
     (dest / "workflow/settings.permissions.json").write_text(json.dumps({"permissions": perm}, indent=2) + "\n")
     # hook
     (dest / "hooks").mkdir(parents=True, exist_ok=True)

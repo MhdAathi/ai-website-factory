@@ -19,7 +19,7 @@ for a in "$@"; do
   [ -e "$a" ] || { echo "no such path: $a" >&2; exit 1; }
 done
 
-CACHE="$HOME/.cache/ai-website-factory/impeccable-$PKG_VERSION"
+CACHE="$HOME/.cache/devforge/impeccable-$PKG_VERSION"
 BIN="$CACHE/engine/package/bin/impeccable"
 
 install_pinned() {

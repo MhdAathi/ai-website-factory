@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Validate the factory skills. Standard library only, Python 3.9+, no network, no installs.
+"""Validate the DevForge skills. Standard library only, Python 3.9+, no network, no installs.
 
-Usage (from the factory root):
+Usage (from the DevForge root):
     python3 -I documentation/workflow/check_skills.py              # every skill in .claude/skills
     python3 -I documentation/workflow/check_skills.py <skill_dir>  # one or more skill folders
 
 Exit code 0 = all pass, 1 = at least one problem, 2 = bad usage.
 
 It reproduces the rules of Anthropic's `quick_validate` (name, description, one SKILL.md,
-allowed keys) and adds the factory rules (Claude Code keys, size limits, references, placeholders).
+allowed keys) and adds the DevForge rules (Claude Code keys, size limits, references, placeholders).
 The frontmatter parser is deliberately small and fails closed: any YAML construct it does not
 understand is reported as an error instead of being guessed at.
 """

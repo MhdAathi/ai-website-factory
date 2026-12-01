@@ -7,7 +7,7 @@ Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `
 
 ## Stage 2: skills
 - [x] Research of candidate repositories (8 topic files, comparison)
-- [x] 8 factory skills with evals where useful; all pass the validator
+- [x] 8 DevForge skills with evals where useful; all pass the validator
 - [x] Image guidance, `/deployment` rules and the `code-reviewer` mapping tuned
 - [ ] Backend skill value is unproven (its migration review has not been tried on a real project)
 - [ ] `playwright.config` asset and Supabase migration guidance untested on a real project
@@ -23,7 +23,7 @@ Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `
 - [x] `uv` 0.13.10 installed (`~/.local/bin`, checksum verified)
 - [x] Serena pilot finished: **keep optional, not integrated** ([serena-pilot-results.md](external-tools/serena-pilot-results.md)). Pilot folder kept in the scratchpad until you review it.
 - [ ] Official TypeScript LSP comparison: needs a global `npm install -g` (not approved)
-- [ ] Remaining tools (Graphify, Ponytail decision, Unslop, Headroom, Elephant-Goldfish, Agent Reach, Claude Code Setup, OmniRoute, Claude-Mem, Task Observer, Floorplan, Replica Skill): **paused by your instruction** until core factory work is done
+- [ ] Remaining tools (Graphify, Ponytail decision, Unslop, Headroom, Elephant-Goldfish, Agent Reach, Claude Code Setup, OmniRoute, Claude-Mem, Task Observer, Floorplan, Replica Skill): **paused by your instruction** until core DevForge work is done
 
 ## Stage 4: templates
 - [x] `templates/corporate-website/`: built with pinned versions and a lockfile. Lint, type-check and production build pass; `npm audit` 0 vulnerabilities (scratchpad copy). **Not yet run in a browser.**
@@ -60,11 +60,11 @@ Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `
 - [x] Rollback and recovery for app, data, secrets, DNS and incidents ([rollback-and-recovery.md](deployment/rollback-and-recovery.md))
 - [x] Gates G1 to G5 mapped to concrete Git and Vercel actions, with nine layers of deployment safety ([gates-and-safety.md](deployment/gates-and-safety.md))
 - [x] Templates, not installed anywhere: deploy-free `ci.yml` (actions pinned to verified commit SHAs) and a pull request template
-- [x] Gaps found and fixed: the four Bash-capable agents had no explicit "never push, merge or deploy" rule; templates did not ignore `.vercel`; the factory repository could have committed `projects/` client folders
+- [x] Gaps found and fixed: the four Bash-capable agents had no explicit "never push, merge or deploy" rule; templates did not ignore `.vercel`; the DevForge repository could have committed `projects/` client folders
 - [x] Offline checker: 101 checks pass, and 8 injected restriction violations are caught (`documentation/deployment/check_deployment_docs.py`)
 - [ ] **Needs you, not yet done:** turn off "Auto-assign Custom Production Domains" on each Vercel project before its first merge to `main` (this is the control that stops a merge going live)
 - [x] Permission proposal applied as `.claude/settings.json` and a hook, and the proposal file removed (see "Stage 8 fixes" below)
-- [ ] **Not verified on a real project:** the CI template has never run on GitHub; Vercel staging, promote and rollback have never been used; branch protection is unavailable on private repositories on the current GitHub plan (factory repo checked); the client's Vercel plan limits rollback depth (Hobby: previous deployment only)
+- [ ] **Not verified on a real project:** the CI template has never run on GitHub; Vercel staging, promote and rollback have never been used; branch protection is unavailable on private repositories on the current GitHub plan (DevForge repo checked); the client's Vercel plan limits rollback depth (Hobby: previous deployment only)
 - [ ] Decide whether to copy `ci.yml` and the PR template into the two templates (kept out so far to leave templates unchanged)
 
 ## Frontend library catalogue (UI/UX, frontend and QA enhancement; committed in `b16e449`)
@@ -83,15 +83,15 @@ Catalogue: `.claude/skills/ui-ux-design/references/library-catalogue.md`. QA che
 ## Standards audit (discovery to maintenance, token budgets; committed in `b16e449`)
 - Added site-type guidance (`website-planning/references/website-types.md`), data and API patterns, handover and maintenance, wider discovery, security, QA (B-10 to B-16), SEO and media rules. `token-efficiency.md` records the measured context and what could not be measured. Checks N1 to N9 and T1 to T4 in `check_workflow.py`.
 
-## Plugin: `/website-factory:start` (built and installed at user scope; committed in `139b72e`)
+## Plugin: `/devforge:start` (built and installed at user scope; committed in `139b72e`)
 Details and limits: [workflow/plugin.md](workflow/plugin.md).
-- [x] `plugins/website-factory/`: 7 agents, 9 skills plus `start`, the hook, rules, workflow, documents and templates, generated by `documentation/workflow/build-plugin.py` from the factory sources
-- [x] Tested in throwaway client folders (not the factory, not a real client): agents work on the open folder, the hook protects `approvals.md`, the factory is untouched. Installed run: 17 pass, 0 fail, 3 inconclusive. Latest installed run (Claude Code 2.1.332, 2026-12-01): 22 pass, 0 fail, 1 inconclusive (the agent Bash redirect into `approvals.md`: the probe agent declined, so only the direct hook call and a `.claude/` target prove it)
+- [x] `plugins/devforge/`: 7 agents, 9 skills plus `start`, the hook, rules, workflow, documents and templates, generated by `documentation/workflow/build-plugin.py` from the DevForge sources
+- [x] Tested in throwaway client folders (not DevForge, not a real client): agents work on the open folder, the hook protects `approvals.md`, DevForge is untouched. Installed run: 17 pass, 0 fail, 3 inconclusive. Latest installed run (Claude Code 2.1.332, 2026-12-01): 22 pass, 0 fail, 1 inconclusive (the agent Bash redirect into `approvals.md`: the probe agent declined, so only the direct hook call and a `.claude/` target prove it)
 - [x] Bugs found and fixed while testing: the project manager could spawn no agent (allowlist needed namespacing); plugin files outside the open folder need a read permission; the hook was global, so it is now scoped to folders with `docs/plan/`
-- [ ] **A plugin cannot ship permission rules.** `/website-factory:start` offers to merge them into the client's `.claude/settings.json`; until the user agrees, only the hook and agent instructions apply
+- [ ] **A plugin cannot ship permission rules.** `/devforge:start` offers to merge them into the client's `.claude/settings.json`; until the user agrees, only the hook and agent instructions apply
 - [ ] The hook failed to block in 1 of 5 full runs (cause unknown, not reproduced). Do not rely on it alone
 - [ ] Always-on cost: about 2.2k tokens in every session on this machine while the plugin is enabled globally
-- [ ] Not yet run in a real client project. Run `/website-factory:start` there only after reviewing this section
+- [ ] Not yet run in a real client project. Run `/devforge:start` there only after reviewing this section
 
 ## Licence and public release (uncommitted)
 - [x] Repository made public (2026-12-01) after a scan of all commits found no secrets and one author (GitHub noreply address)
@@ -99,9 +99,16 @@ Details and limits: [workflow/plugin.md](workflow/plugin.md).
 - [ ] Enable and verify branch protection on `main` now that the repository is public (not yet done or tested)
 - [ ] Unclear provenance to review before relying on it: the pilot output `documentation/external-tools/pilots/outputs/design-with-data/` cites UI/UX Pro Max data rows (upstream MIT); it quotes row numbers, not copied files
 
+## Rename to DevForge (uncommitted)
+- [x] Branding in `1d9ccfd`; then the technical names: plugin `devforge` (folder `plugins/devforge`, commands `/devforge:start` and `/devforge:deployment`, agents `devforge:*`, install id `devforge@devforge`), GitHub repository `MhdAathi/devforge` (remote updated; the old URL redirects), `devforge-workflow.md`, `DEVFORGE_REPO`, and the Impeccable cache path `~/.cache/devforge/`. The generic word "factory" was replaced in current documents. Historical documents (skill research, Stage 8 audit, pilots, tool register) keep the old name on purpose
+- [x] Old `website-factory` plugin and marketplace uninstalled and `devforge@devforge` installed at user scope on this Mac. Live test on the installed plugin: 21 pass, 0 fail, 2 inconclusive (probe agents declined the approval-record writes; the hook passed on the neutral `.claude/` target and the direct call)
+- [ ] Reinstall in every other Claude Code environment (other Macs, accounts) and open windows; old clones need the upgrade steps in the README
+- [ ] The local folder is still `AI-WEBSITE-FACTORY`; rename it only with no Claude Code session open in it, then re-add the marketplace from the new path
+- [ ] Fresh-clone install of `devforge` from GitHub is untested
+
 ## Live-test harness and README (committed in `a3d900f`, `c6bbe3c`)
 - [x] `claude_binary.py` picks the explicit path or `CLAUDE_BIN`, else the newest VS Code extension binary, else `claude` on PATH, and aborts below 2.1.325. 10 offline tests pass. `test-plugin-live.py` prints the binary and version first, and has three new hook cases (direct hook call, main-session ask, live agent Bash redirect into `.claude/`)
-- [x] Root `README.md`: install, start and first-project guide. Verified: the plugin commands, marketplace validation, `claude plugin list`, and that a plain folder session lists the 7 agents and the `website-factory:*` skills, including `start` and `deployment`
+- [x] Root `README.md`: install, start and first-project guide. Verified: the plugin commands, marketplace validation, `claude plugin list`, and that a plain folder session lists the 7 agents and the `devforge:*` skills, including `start` and `deployment`
 - [ ] Not tested: installing from a fresh clone on another machine or account, installing from the GitHub source instead of a local path, Windows, and the `/agents` and `/reload-plugins` screens (only the session's agent and command lists were read)
 
 ## Stage 8: final audit and readiness assessment
@@ -123,7 +130,7 @@ Committed and pushed after review. Details: [workflow/permissions-and-enforcemen
 - [x] **H-4** one handover format, referenced from all seven agents
 - [x] **H-6** `documentation/workflow/check_skills.py` (stdlib, Python 3.9+), 22 regression tests, fresh-Mac instructions
 - [ ] Guardrails, not a boundary: obfuscated Bash, `curl | sh`, `npx`, symlinks and unusual command spellings can bypass them. The instruction layer still matters
-- [ ] The allow list and hook only load in a trusted folder. Open the factory folder interactively once and accept the trust dialog
+- [ ] The allow list and hook only load in a trusted folder. Open the DevForge folder interactively once and accept the trust dialog
 - [ ] Re-run `bash documentation/workflow/test-enforcement.sh --live` after every Claude Code upgrade
 
 - [ ] High for web applications only: H-5 the migration, auth flow and a two-user authorisation test have never run
@@ -132,7 +139,7 @@ Committed and pushed after review. Details: [workflow/permissions-and-enforcemen
 
 ## Stage 9: pilot project (next)
 - [ ] You decide the High items above; I apply the approved ones and re-run every checker
-- [x] Factory work committed and pushed (`c4a5a4b`, `139b72e`, `b16e449`), each with your approval
+- [x] DevForge work committed and pushed (`c4a5a4b`, `139b72e`, `b16e449`), each with your approval
 - [ ] Your brief for the waiting project; run stages 1 to 5 with the workflow; G1 approval
 - [ ] With your approval: create its repository and Vercel project (staged production setting on), install Playwright and browsers, run the QA framework for real
 - [ ] First `/deployment preview`, a staged production build, and a rollback drill on a preview; CI green on GitHub
@@ -142,7 +149,7 @@ Committed and pushed after review. Details: [workflow/permissions-and-enforcemen
 - [ ] You give the brief for the waiting project; run stages 1 to 3 (client-discovery, website-planning)
 - [ ] Choose the contact-form delivery provider (the template does not send email in production)
 - [ ] Decide whether to update Node (installer verified, needs your `sudo`; optional)
-- [x] Factory work committed (see Stage 9)
+- [x] DevForge work committed (see Stage 9)
 
 ## Standing rules
 Stages 6 and 10 need your explicit approval. Deployment only through `/deployment`, preview first, production confirmed separately. No agent, hook or schedule may deploy.

@@ -13,7 +13,7 @@ Checked 2026-12-01 against npm and the official sites. Sizes were measured on th
 ## Components and primitives
 | Library (site) | Use for | Tier | Licence | Size | Rule |
 |---|---|---|---|---|---|
-| shadcn/ui CLI 4.23 (ui.shadcn.com) | Accessible components copied into `src/components/ui/` | P1 | MIT | per component | Base UI is the default primitive layer since July 2026 (`-b base`; `radix` and `aria` also offered). See "shadcn in factory projects" |
+| shadcn/ui CLI 4.23 (ui.shadcn.com) | Accessible components copied into `src/components/ui/` | P1 | MIT | per component | Base UI is the default primitive layer since July 2026 (`-b base`; `radix` and `aria` also offered). See "shadcn in DevForge projects" |
 | Base UI 1.9 (base-ui.com) | Primitives under shadcn | P1 via shadcn | MIT | +19.9 KB (dialog) | Package is `@base-ui/react` (the old `@base-ui-components/react` is renamed) |
 | Radix UI 1.8 (radix-ui.com) | Primitives in projects already on Radix shadcn | P2 | MIT | +12.3 KB (dialog) | Do not mix with Base UI in one project |
 | React Aria Components 1.22 (react-spectrum.adobe.com) | Complex accessible widgets: date picker, combobox, drag and drop | P2 | Apache-2.0 | +12.1 KB (button) | Also a shadcn base (`-b aria`). Choose one primitive layer |
@@ -67,7 +67,7 @@ Checked 2026-12-01 against npm and the official sites. Sizes were measured on th
 | Spline | No licence on npm and no published runtime terms found; heavy runtime. Use only if the client supplies a scene and accepts Spline's terms |
 | `lottie-react` | Prefer dotLottie |
 
-## shadcn in factory projects (tested on the template)
+## shadcn in DevForge projects (tested on the template)
 - `shadcn init` rewrites `src/app/globals.css` with its own tokens, adds its own font (Geist) to `layout.tsx`, and adds `shadcn` itself as a runtime dependency. Run it only at project start, then restore the designer's tokens and fonts, and move `shadcn` to `devDependencies`.
 - The templates already have `src/components/ui/button.tsx`. `shadcn add dialog` would overwrite it. Always run `shadcn add <name> --dry-run` first and never accept an overwrite of a project file without reading `--diff`.
 - `cn` (class-name merging) is shadcn's own package (`shadcn-ui/cn`); `class-variance-authority` and `tw-animate-css` arrive with init.

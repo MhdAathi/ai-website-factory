@@ -1,10 +1,10 @@
 {
-  "name": "website-factory",
+  "name": "devforge",
   "owner": { "name": "DevForge" },
   "plugins": [
     {
-      "name": "website-factory",
-      "source": "./plugins/website-factory",
+      "name": "devforge",
+      "source": "./plugins/devforge",
       "description": "Seven agents, nine skills, gated workflow and guardrails for client website builds."
     }
   ]

@@ -2,7 +2,7 @@
 
 Copy into a project and adapt; they are not part of any template. The qa-engineer owns the copies (`tests/e2e/`). Needs `@playwright/test` as a project dev dependency (see step 0 of the `responsive-testing` skill: propose it and wait for approval; never install globally).
 
-| File | Covers | Needs a browser? | Status in the factory |
+| File | Covers | Needs a browser? | Status in DevForge |
 |---|---|---|---|
 | `project-routes.ts` | The one place to list a project's routes, protected routes, auth APIs and redirect routes | no | n/a |
 | `security-headers.spec.ts` | SEC-H1 to H4: CSP, nosniff, referrer, permissions, framing, no `X-Powered-By`, HSTS over HTTPS, no caching of authenticated APIs | **no** (request only) | **Executed** against both templates' production builds (results in the roadmap and report) |
