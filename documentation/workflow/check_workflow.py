@@ -136,6 +136,73 @@ check("H7 protect-records hook exists and is executable", hook.is_file() and _os
 check("H8 settings register the hook for Write, Edit and Bash", st.is_file() and "protect-records.sh" in st.read_text() and "Bash" in st.read_text())
 check("H9 permissions-and-enforcement.md exists and states the limits", (R/"documentation/workflow/permissions-and-enforcement.md").is_file() and "not a security boundary" in (R/"documentation/workflow/permissions-and-enforcement.md").read_text().lower())
 
+# L. frontend library catalogue (UI/UX and frontend enhancement)
+CATP = R/".claude/skills/ui-ux-design/references/library-catalogue.md"
+MOTP = R/".claude/skills/responsive-testing/references/motion-and-performance.md"
+check("L1 library catalogue and motion/performance reference exist", CATP.is_file() and MOTP.is_file())
+cat = CATP.read_text() if CATP.is_file() else ""
+for a, ref in (("ui-ux-designer", "library-catalogue.md"), ("frontend-developer", "library-catalogue.md"), ("qa-engineer", "motion-and-performance.md")):
+    check(f"L2 {a} references {ref}", ref in agents[a]["text"])
+LIBS = ["shadcn", "Base UI", "Radix", "React Aria", "Magic UI", "React Bits", "Aceternity", "21st.dev", "Mantine", "Chakra", "Park UI",
+        "Motion", "GSAP", "Lenis", "Embla", "Swiper", "Three.js", "React Three Fiber", "Rive", "dotLottie", "Theatre.js", "Spline",
+        "Lucide", "Tabler", "Iconify", "Sonner", "Zod", "React Hook Form", "Zustand", "TanStack Query", "TanStack Table", "Recharts",
+        "Google Fonts", "Fontsource", "Haikei", "Playwright", "axe", "Lighthouse", "Vitest", "React Testing Library"]
+missing = [l for l in LIBS if l not in cat]
+check("L3 catalogue covers every evaluated library", not missing, str(missing))
+check("L4 catalogue keeps tiers, an Avoid list and the copy-in review checklist", all(x in cat for x in ("P1", "P2", "P3", "## Avoid", "Copy-in review checklist")))
+TEMPLATE_DEPS = {"corporate-website": {"next", "react", "react-dom", "server-only", "zod"},
+                 "web-application": {"@supabase/ssr", "@supabase/supabase-js", "next", "react", "react-dom", "server-only", "zod"}}
+for t, want in TEMPLATE_DEPS.items():
+    have = set(_j.loads((R/"templates"/t/"package.json").read_text())["dependencies"]) if "_j" in dir() else set(__import__("json").loads((R/"templates"/t/"package.json").read_text())["dependencies"])
+    check(f"L5 {t} template gained no runtime dependency (catalogue libraries are per project)", have == want, str(sorted(have ^ want)))
+check("L6 architecture template has a Libraries section", "## Libraries" in (R/".claude/skills/website-planning/assets/architecture-template.md").read_text())
+
+# M. motion and interaction principles (19) in design standards, skills and agents
+DSP = R/".claude/rules/design-standards.md"; MPP = R/".claude/skills/ui-ux-design/references/motion-principles.md"
+ds = DSP.read_text(); mp = MPP.read_text() if MPP.is_file() else ""
+PRINCIPLES = ["Exaggeration", "Origin", "Stagger", "Squash and stretch", "Rubber band", "Anticipation", "Slow in, slow out", "Follow through",
+              "Arcs", "Timing", "Secondary action", "Doherty threshold", "Fitts's law", "Hick's law", "Interruptibility", "Von Restorff effect",
+              "Solid drawing", "Frequency", "Peak-end rule"]
+miss = [x for x in PRINCIPLES if x.lower() not in ds.lower()]
+check("M1 design-standards documents all 19 motion and interaction principles", not miss, str(miss))
+import re as _re
+check("M2 design-standards numbers the principles 1 to 19", [int(n) for n in _re.findall(r"^(\d+)\. \*\*", ds, _re.M)] == list(range(1, 20)))
+check("M3 motion-principles reference exists with timing, reduced motion and fallbacks", all(x in mp for x in ("## Timing and easing", "## Reduced motion", "## Static fallbacks", "Micro-interaction spec")))
+for a, ref in (("ui-ux-designer", "motion-principles.md"), ("frontend-developer", "motion-principles.md"), ("qa-engineer", "motion-and-performance.md")):
+    check(f"M4 {a} references {ref}", ref in agents[a]["text"])
+mop = MOTP.read_text()
+check("M5 QA reference covers smoothness, responsiveness, interruptibility, unnecessary motion and device projects", all(x in mop for x in ("## Smoothness", "## Input response", "## Interruptibility and keyboard", "## Unnecessary or distracting motion", "## Projects: desktop, tablet and mobile")))
+check("M6 design-system template asks for motion principles, tokens and fallbacks", "Principles used" in (R/".claude/skills/ui-ux-design/assets/design-system-template.md").read_text())
+check("M7 no rule keeps the old 150-300ms duration", "150–300ms" not in ds)
+
+# N. professional standards coverage (discovery to maintenance) and T. token budgets
+def _t(rel): return (R/rel).read_text() if (R/rel).is_file() else ""
+SK = R/".claude/skills"
+for ref, owner, skill in (("website-planning/references/website-types.md", "website-planning", "website-planning"),
+                          ("backend-development/references/data-and-api-patterns.md", "backend-development", "backend-development"),
+                          ("../../documentation/deployment/handover-and-maintenance.md", "deployment", "deployment")):
+    check(f"N1 {ref} exists and its skill links it", (SK/ref).is_file() and ref.split("/")[-1] in _t(f".claude/skills/{skill}/SKILL.md") + _t(f".claude/skills/{skill}/references/go-live-checklist.md"))
+wt = _t(".claude/skills/website-planning/references/website-types.md")
+TYPES = ["Corporate", "Landing", "Portfolio", "E-commerce", "SaaS", "Full-stack", "dashboard", "Community", "Educational", "Booking", "Multilingual"]
+check("N2 website-types covers every site type", all(x.lower() in wt.lower() for x in TYPES), str([x for x in TYPES if x.lower() not in wt.lower()]))
+check("N3 CLAUDE.md points to website-types", "website-types.md" in _t("CLAUDE.md"))
+qs = _t(".claude/skills/client-discovery/references/questionnaire.md").lower()
+check("N4 discovery asks about languages, currencies, AI features, licences, exclusions and handover", all(x in qs for x in ("currencies", "ai features", "licences", "excluded", "handover")))
+sr = _t(".claude/rules/security-rules.md")
+check("N5 security rules cover AI features, MFA, password reset, retention and licences", all(x in sr for x in ("## AI features", "MFA", "Password reset", "retention", "licences")))
+tc = _t("documentation/qa/testing-checklist.md")
+check("N6 testing checklist covers Edge, zoom, network failure, throttling, placeholders, media and admin (B-10 to B-16)", all(f"B-{n}" in tc for n in range(10, 17)))
+check("N7 backend pattern reference covers N+1, transactions, pagination, audit log, restore test and AI", all(x in _t(".claude/skills/backend-development/references/data-and-api-patterns.md") for x in ("N+1", "transaction", "paginates", "audit log", "restore", "AI features")))
+check("N8 design standards cover media and forms data minimisation", "## Images, video and media" in _t(".claude/rules/design-standards.md") and "ask only for data you need" in _t(".claude/rules/design-standards.md"))
+check("N9 SEO skill covers launch readiness (404, hreflang, local, Search Console)", all(x in _t(".claude/skills/seo-optimization/SKILL.md") for x in ("Launch readiness", "hreflang", "Search Console")))
+# T. token budgets: guardrails against growth, not proof of savings (see documentation/workflow/token-efficiency.md)
+ALWAYS_ON = len(_t("CLAUDE.md").encode()) + sum(len(p.read_bytes()) for p in (R/".claude/rules").glob("*.md"))
+check("T1 always-on context (CLAUDE.md + rules) within 30 KB", ALWAYS_ON <= 30000, f"{ALWAYS_ON} bytes")
+check("T2 every agent file within 6 KB", all(len(a["text"].encode()) <= 6000 for a in agents.values()), str({k: len(v["text"].encode()) for k, v in agents.items() if len(v["text"].encode()) > 6000}))
+import re as _r2
+check("T3 no agent preloads more than 2 skills", all(len(_r2.findall(r"^  - ", _r2.search(r"^skills:\n((?:  - .*\n)+)", a["text"], _r2.M).group(1), _r2.M)) <= 2 for a in agents.values() if _r2.search(r"^skills:\n", a["text"], _r2.M)))
+check("T4 token-efficiency document exists and CLAUDE.md links it", (R/"documentation/workflow/token-efficiency.md").is_file() and "token-efficiency.md" in _t("CLAUDE.md"))
+
 # P. plugin (plugins/website-factory), generated from the sources above
 import json as _j, subprocess as _sp
 PL = R/"plugins/website-factory"

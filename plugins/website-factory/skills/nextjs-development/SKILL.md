@@ -35,9 +35,10 @@ Stage 7 of the workflow in `CLAUDE.md`. The baseline (App Router only, strict Ty
    - `next/image` with `width`/`height` or `fill` plus `sizes`.
    - The LCP image loads eagerly: on 16+ use `loading="eager"` or `fetchPriority="high"`, because `priority` is deprecated; on 15 and earlier use `priority`.
    - Fonts through `next/font`.
-8. **Styling.** Use design tokens only. Tailwind 4 defines tokens in CSS (`@theme`); Tailwind 3 uses `tailwind.config`. Follow whichever the project has.
-9. **Performance pass.** Apply `references/performance.md` in priority order: waterfalls, then bundle, then server, then client.
-10. **Verify.**
+8. **Adding a library.** Only those named in `docs/design/design-system.md` or `architecture.md`, at the version and with the rules in the ui-ux-design library catalogue. Put the import in a client leaf; load 3D, charts, Rive and smooth scroll with `next/dynamic`; honour `prefers-reduced-motion`; clean up animations on unmount; for shadcn, run `add --dry-run` first and never overwrite a project file unread. Check route sizes after `npm run build`.
+9. **Styling.** Use design tokens only. Tailwind 4 defines tokens in CSS (`@theme`); Tailwind 3 uses `tailwind.config`. Follow whichever the project has.
+10. **Performance pass.** Apply `references/performance.md` in priority order: waterfalls, then bundle, then server, then client.
+11. **Verify.**
     - `npm run lint`, `npx tsc --noEmit` and `npm run build`.
     - Check the screens at 375, 768, 1280 and 1536 px.
     - Run the UI checklist from ui-ux-design.
@@ -53,6 +54,8 @@ Stage 7 of the workflow in `CLAUDE.md`. The baseline (App Router only, strict Ty
 - [ ] No server-only module (`server-only`, database, secrets) reachable from client code.
 - [ ] Every async view has its four states, and every image has dimensions.
 - [ ] Requests that are independent run in parallel, not sequentially.
+- [ ] Animations follow the design system's motion spec: CSS first, one engine, `transform` and `opacity` only, interruptible, reduced-motion safe, cleaned up on unmount.
+- [ ] Every new dependency is in the library catalogue and recorded in `architecture.md`.
 - [ ] The screens match the wireframes at all breakpoints.
 
 ## Reviewing (code-reviewer)

@@ -34,7 +34,18 @@ Scale ratio: [e.g. 1.25] · Max line length: [~70ch]
 - Container widths, grid columns per breakpoint, section rhythm.
 
 ## Motion
-- [Interactions with motion, duration, easing]. Reduced-motion fallback: [behaviour].
+- **Principles used** (from `design-standards.md`, 19 available) and why: [e.g. 7, 12, 15, 19: booking flow]. Principles deliberately not used: [list].
+- **Tokens:** easings `--ease-out`, `--ease-in`, `--ease-in-out`; durations fast 120ms, base 200ms, slow 400ms.
+- **Micro-interactions:** [control → trigger → response, duration, easing, interruptible?, reduced-motion behaviour, static fallback]. Format in `references/motion-principles.md`.
+- **Signature moment (at most one) and peak/end moments:** [..]
+- **Frequent controls (no entrance animation):** [..]
+
+## Component and motion stack
+From `.claude/skills/ui-ux-design/references/library-catalogue.md`. One per job.
+| Need | Choice | Tier | Reason from the brief |
+|---|---|---|---|
+| Primitives | [shadcn/ui on Base UI] | P1 | |
+| Motion | [CSS only / Motion / GSAP] | | |
 
 ## Components
 | Component | Variants | States |

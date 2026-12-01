@@ -34,6 +34,14 @@ Run this on every screen before handoff. Each line is a pass/fail check. The thr
 - [ ] Loading indicators keep the button's label and don't flash on fast responses.
 - [ ] Empty, loading, error and success states match the wireframe.
 
+## Media
+- [ ] Every image has a fixed aspect ratio, is not distorted, and has meaningful `alt` (or `alt=""` if decorative).
+- [ ] Image, video and font licences are recorded; placeholder images are marked and none ship.
+- [ ] Video has captions or a transcript, a poster, no autoplay with sound, and a fallback.
+- [ ] Icons share one set and size, and icon-only buttons have accessible names.
+
 ## Motion
 - [ ] Motion answers an action or guides attention once; nothing loops for decoration.
 - [ ] `prefers-reduced-motion` removes or shortens all non-essential motion.
+- [ ] Every animation matches the micro-interaction spec: tokens for duration and easing, `transform` and `opacity` only, and it can be interrupted.
+- [ ] Frequent controls respond at once, and pressed or loading feedback appears within 100ms.

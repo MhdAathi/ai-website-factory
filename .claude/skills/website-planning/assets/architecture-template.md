@@ -11,6 +11,9 @@
 | AD-05 | Hosting | [Vercel] | | |
 | AD-06 | Content editing | [code / CMS name] | [who edits, how often] | |
 
+## Site type and capabilities
+[type from `references/website-types.md`] · Languages, currencies, time zones: [..] · Search: [none / filter / full-text] · Notifications: [..] · Failure behaviour (offline, third party down): [..] · AI features: [none / ..] · Data retention: [..]
+
 ## Environments
 | Env | URL | Database | Notes |
 |---|---|---|---|
@@ -22,6 +25,11 @@
 | Service | Purpose | Owner agent | If it fails |
 |---|---|---|---|
 | [Stripe] | [Deposits] | backend-developer | [show retry, booking held 15 min] |
+
+## Libraries
+From `.claude/skills/ui-ux-design/references/library-catalogue.md`. P2 and P3 need the user's approval.
+| Library | Version | Tier | Reason | Licence |
+|---|---|---|---|---|
 
 ## Risks
 | Risk | Impact | Mitigation |

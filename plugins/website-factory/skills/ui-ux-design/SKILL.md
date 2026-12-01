@@ -25,7 +25,8 @@ Stage 5 of the workflow in `CLAUDE.md`. The baseline (tokens, mobile-first, WCAG
    - **Type:** one or two families with clear roles, a type scale and line-heights.
    - **Layout:** the concept in one sentence plus an ASCII sketch, with alignment rules.
    - **Signature:** the one memorable element. Keep everything else quiet; one bold idea lands better than five.
-   - **Motion:** where motion answers a user action, and whether any page-load moment is justified.
+   - **Motion:** where motion answers a user action, and whether any page-load moment is justified. Choose the principles that fit the site's purpose from `references/motion-principles.md` (19, in `design-standards.md`), and write each interaction's timing, easing, interruptibility, reduced-motion behaviour and static fallback.
+   - **Component and motion stack:** the primitive layer, at most one motion engine, and any P2 or P3 library from `references/library-catalogue.md`, each with the brief-driven reason. CSS first.
 3. **Review the plan against the brief.**
    - Run the swap test and the tells list in `references/generic-tells.md`.
    - Revise anything that reads as a default rather than a choice, and write down what changed and why. Where the brief states a style, the brief wins.
@@ -44,12 +45,13 @@ Stage 5 of the workflow in `CLAUDE.md`. The baseline (tokens, mobile-first, WCAG
 [ASCII layout]
 Sections: name → content → primary action
 States: empty · loading · error · success → what each shows
-Notes: interactions, motion, content length limits
+Notes: interactions, motion (micro-interaction spec: trigger, response, timing, reduced motion), content length limits
 ```
 Keep each wireframe to about 80 lines. Every agent downstream reads it, so describe only what the layout can't show.
 
 ## Workflow (frontend-developer, when implementing)
 - Use the tokens only. A missing value is a question for the designer, not a new hard-coded number.
+- Add only libraries named in `design-system.md`, following the rules in `references/library-catalogue.md`. Restyle copied components with the tokens.
 - Before handoff, run `references/ui-checklist.md` on every changed screen.
 
 ## Quality checks
@@ -58,6 +60,8 @@ Keep each wireframe to about 80 lines. Every agent downstream reads it, so descr
 - [ ] Every route in `sitemap.md` has a wireframe with all four states and the breakpoints.
 - [ ] The tokens cover every colour, size and spacing value the wireframes use.
 - [ ] No item from the tells list appears without a brief-driven reason.
+- [ ] Every motion has a purpose, a duration and easing from the tokens, a reduced-motion version and (if complex) a static fallback. Frequent controls do not animate.
+- [ ] Every library in the stack is in the catalogue at a tier that fits, and copy-in (P3) components passed its review checklist.
 - [ ] The UI checklist passes on built screens (frontend).
 
 ## Report (10 lines or fewer)

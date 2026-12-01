@@ -22,7 +22,10 @@ P0 = cannot launch without it · P1 = same release if possible · P2 = later
 | NFR-01 | Performance | LCP < 2.5 s, CLS < 0.1, INP < 200 ms (field data) |
 | NFR-02 | Accessibility | WCAG 2.2 AA |
 | NFR-03 | Browsers and devices | [latest 2 versions of Chrome, Safari, Firefox, Edge; iOS and Android] |
-| NFR-04 | Privacy | [cookie consent before non-essential scripts] |
+| NFR-04 | Privacy | [cookie consent before non-essential scripts; retention and deletion] |
+| NFR-05 | Languages and regions | [languages, currencies, time zones, or "single language, single region"] |
+| NFR-06 | Resilience | [behaviour on slow network, failed requests and third-party outages] |
+| NFR-07 | Support and handover | [training, account ownership, maintenance scope] |
 
 ## Out of scope
 - [Adjacent request deliberately excluded, and why]

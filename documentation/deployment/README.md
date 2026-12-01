@@ -7,6 +7,7 @@ Documentation only. **Nothing here has been run on a real client project, and no
 | [github-workflow.md](github-workflow.md) | Repository setup, branch names, commits, feature branches, pull requests, review before merge, protecting `main`, secrets |
 | [vercel-workflow.md](vercel-workflow.md) | Connecting a project, preview deployments, environment variables, build checks, production release, custom domains, verification |
 | [rollback-and-recovery.md](rollback-and-recovery.md) | Rolling back, data recovery, leaked secrets, DNS mistakes, incident record |
+| [handover-and-maintenance.md](handover-and-maintenance.md) | Client handover pack, pre-launch operations (monitoring, email deliverability, restore test, legal pages) and the maintenance plan |
 | [gates-and-safety.md](gates-and-safety.md) | G1 to G5 mapped to Git and Vercel actions, who may do what, the nine safety layers, automation rules |
 | [templates/](templates/) | `ci.yml` (checks only, never deploys) and `pull_request_template.md`, to copy into client repositories |
 | [../workflow/permissions-and-enforcement.md](../workflow/permissions-and-enforcement.md) | The applied permission rules (`.claude/settings.json`) and hook: ask before pushes and Vercel commands, deny force pushes and `vercel env pull`. Guardrails, not a boundary. |

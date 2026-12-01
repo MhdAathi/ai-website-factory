@@ -22,6 +22,7 @@ Unit and integration tests need no browser, so they are cheap to run; start ther
 5. The starter checks in [starter-tests/](starter-tests/): console errors, broken links and images, security headers, redirects, protected routes.
 6. For a project with accounts: an **authorisation test with two users** (user B cannot read, change or delete user A's data) and a role test (non-admin gets 404 on admin pages).
 7. `npm audit`, lint, type-check and build, run by the qa-engineer and re-run by the verifier.
+8. A browser and device matrix in the report (B-09 to B-11), and slow-network, offline and no-placeholder checks (B-12 to B-14).
 
 ## Regression policy
 - Every fixed bug of severity medium or higher gets a test that fails without the fix. The test name carries the bug id: `BUG-014 contact form keeps input after a server error`.

@@ -75,3 +75,18 @@ Sign in once in a setup project and save `storageState` to a git-ignored file. U
 
 ## Bug entry format
 `BUG-07 · severity: high · owner: frontend-developer` — Steps · Expected · Actual · Project/device · Screenshot or trace path.
+
+## Slow network, CPU and offline (Chromium only)
+```ts
+test("home works on slow 4G and a slow CPU", async ({ page, context }) => {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+test("a failed request shows a retry and keeps input", async ({ page }) => {
+  await page.route("**/api/**", (r) => r.abort());
+  // fill the form, submit, then expect an alert, a retry control and the typed values still in place
+});
+```

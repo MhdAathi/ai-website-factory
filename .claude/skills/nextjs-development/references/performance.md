@@ -33,3 +33,12 @@ Work top to bottom. Earlier items usually cost the most time for users, and late
 - Load only the LCP image eagerly. Lazy-load the rest (the `next/image` default).
 - Self-host fonts with `next/font`, subset them, and limit weights and axes to what the design uses.
 - Load third-party scripts with `next/script`, using the most deferred strategy that still works (`lazyOnload`, then `afterInteractive`).
+
+## 6. Animation, 3D and charts
+- CSS transitions first. Motion only beyond them, with `LazyMotion` and `m` (about 15 KB less than `motion`).
+- One motion engine per project. GSAP inside `useGSAP` so it cleans up.
+- Animate `transform` and `opacity` only, and reserve space for anything that animates in, so CLS stays below 0.1.
+- 3D (about +240 KB gzip), Rive and Recharts (about +97 KB each): `next/dynamic` with `ssr: false`, a static fallback, and only on routes that need them.
+- Pause canvases and loops offscreen and when the tab is hidden. Respect `prefers-reduced-motion`.
+- Build motion from the spec in `design-system.md` (`ui-ux-design/references/motion-principles.md`): CSS transitions for hover, press, menus and reveals; keep them interruptible; cleanup timelines, observers and listeners on unmount; no scroll-linked JavaScript where `IntersectionObserver` or CSS suffices.
+- Runtimes that fetch WASM from a CDN (Rive, dotLottie): self-host the file or allow it in the CSP.

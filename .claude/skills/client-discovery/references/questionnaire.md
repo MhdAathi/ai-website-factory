@@ -22,7 +22,9 @@ Use this list to find gaps; don't send it to the client whole. Ask only what cha
 - Which services or products must be shown, and in what priority?
 - Who writes the copy and supplies the photos? When will they be ready?
 - Is there existing content or a site to migrate? Which URLs get traffic?
-- Which languages are needed?
+- Which languages, regions, currencies and time zones are needed? Right-to-left?
+- Does the site need search, notifications (email, in-app) or behaviour when offline or a service is down?
+- Who owns the images, video and fonts, and do we hold licences for them? Is stock imagery acceptable?
 
 ## Brand and design
 - Is there a logo, colour palette, fonts or brand guide?
@@ -35,6 +37,8 @@ Use this list to find gaps; don't send it to the client whole. Ask only what cha
 - Booking: services, durations, staff, availability rules, cancellation policy, deposits.
 - Payments: provider preference, currencies, refunds, invoices.
 - Content updates: who edits what, and how often? Does that justify a CMS?
+- Admin: who manages data, what must be exportable, and which actions need an audit trail?
+- AI features (chat, generated content, recommendations): what do they do, what data do they see, and who reviews the output?
 
 ## Technical
 - Domain and DNS access? Current hosting? Email provider?
@@ -42,10 +46,13 @@ Use this list to find gaps; don't send it to the client whole. Ask only what cha
 - Data that must be imported, kept, or deleted.
 
 ## Legal and compliance
-- Privacy policy, cookie consent and terms: who provides them?
+- Privacy policy, cookie consent, terms, and refund or cancellation information: who provides them?
+- How long is personal data kept, and how are deletion and export requests handled?
+- Third-party trackers, embeds and tag managers the client expects?
 - Sector rules (health, finance, children) or accessibility obligations?
 
 ## Budget, timeline, decisions
 - Budget range and the fixed launch date, if any, with the reason for it.
 - Who approves the design and the final launch? Who supplies the feedback?
-- Maintenance and support expectations after launch.
+- Maintenance and support expectations after launch. Who is trained to edit content, and who owns each account at handover?
+- What exactly is excluded from this project? Write it down as Out of scope.

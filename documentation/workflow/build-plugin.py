@@ -42,7 +42,7 @@ RULES_FOR = {  # rule files each agent must read first (CLAUDE.md and .claude/ru
 PLUGIN_NOTE = """
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
-Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...` or `templates/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...` or `${{CLAUDE_PLUGIN_ROOT}}/templates/...`.
+Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...`, `${{CLAUDE_PLUGIN_ROOT}}/templates/...` or `${{CLAUDE_PLUGIN_ROOT}}/skills/...`.
 Before you start, read the factory rules for your work: {rules}. Never write in the plugin folder.
 """
 WORKFLOW_NOTE = """> **Plugin mode.** This is the factory's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
@@ -60,8 +60,12 @@ def localize(text):
     return text
 
 
+SKILLS_PATH = re.compile(r"(?<![\w./}-])\.claude/skills/")
+
+
 def rewrite(text):
-    return REWRITE.sub(r"${CLAUDE_PLUGIN_ROOT}/\1/", localize(text))
+    text = REWRITE.sub(r"${CLAUDE_PLUGIN_ROOT}/\1/", localize(text))
+    return SKILLS_PATH.sub(r"${CLAUDE_PLUGIN_ROOT}/skills/", text)   # skills live at the plugin root, not in .claude/
 
 
 def copy_tree(src, dst, only_suffix=None, rewrite_md=False, skip=()):
@@ -73,7 +77,7 @@ def copy_tree(src, dst, only_suffix=None, rewrite_md=False, skip=()):
             continue
         out = dst / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        if rewrite_md and p.suffix == ".md":
+        if rewrite_md and p.name == "SKILL.md":   # only bodies Claude Code substitutes; references and assets keep factory paths (agents map them)
             out.write_text(rewrite(p.read_text(encoding="utf-8")), encoding="utf-8")
         else:
             shutil.copy2(p, out)

@@ -20,11 +20,12 @@ These rules apply to all work and load automatically from `.claude/rules/`:
 ## Default stack
 Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, Lucide icons, Motion, PostgreSQL/Supabase, Playwright.
 
-Pick only what each project needs:
+Pick only what each project needs, and classify the site type first with `.claude/skills/website-planning/references/website-types.md` (types differ in pages, design, data and QA; never force one type's needs on another):
 - Landing pages, portfolios, and brochure sites: static or ISR, no database, no auth. Skip the backend unless there's a form or CMS.
 - Web apps, dashboards, and booking systems: add PostgreSQL/Supabase, auth, and Server Actions or Route Handlers.
 - Motion: only when the design calls for more than CSS transitions.
 - Add shadcn/ui components one at a time, as they're needed.
+- Every other frontend library comes from `.claude/skills/ui-ux-design/references/library-catalogue.md` (tiers, licences, measured sizes). Templates stay lean: nothing is preinstalled.
 
 ## Agent team
 | Agent | Model | Use for |
@@ -88,3 +89,5 @@ Delegation rules:
 - Don't re-read files already in context. Don't start two agents on the same question.
 - Agent reports stay short: what was done, files changed, open issues.
 - Delegate only when the work is independent and large enough to be worth starting an agent cold.
+- Read a skill's `references/` only when a step names them. Batch independent checks in one command, and don't re-run a validator that passed with no edits since.
+- Detail belongs in `references/` and `documentation/`, not in this file or the agents. Size budgets and measurements: `documentation/workflow/token-efficiency.md`.

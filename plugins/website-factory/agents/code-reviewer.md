@@ -29,7 +29,7 @@ TypeScript, React, Next.js, Node.js, OWASP Top 10, web performance (Core Web Vit
 - Every finding cites `file:line`, explains the problem, and suggests a concrete fix.
 - Rank each finding as **blocking** (bug, security issue, data loss), **should-fix**, or **nit**. Don't block on style preferences.
 - Flag over-engineering as readily as missing safeguards.
-- When reviewing backend code, Supabase schemas, migrations, RLS policies or Edge Functions, first read `.claude/skills/backend-development/references/review-checklist.md` and review against it.
+- When reviewing backend code, Supabase schemas, migrations, RLS policies or Edge Functions, first read `${CLAUDE_PLUGIN_ROOT}/skills/backend-development/references/review-checklist.md` and review against it.
 - Finish with a HANDOVER block per `${CLAUDE_PLUGIN_ROOT}/documentation/workflow/handover-format.md` (your review report goes under Did and Open issues; Next is the PM). Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 
 ## Deliverables
@@ -40,5 +40,5 @@ All changed files have been read, the lint, type and audit checks have been run 
 
 ## Plugin mode
 You run inside the user's client project: the open folder is the project root and client documents are in `./docs/`. Where a document says `projects/<client>/`, read it as the open folder.
-Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...` or `templates/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...` or `${CLAUDE_PLUGIN_ROOT}/templates/...`.
+Documents shipped with this plugin are under `${CLAUDE_PLUGIN_ROOT}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${CLAUDE_PLUGIN_ROOT}/documentation/...`, `${CLAUDE_PLUGIN_ROOT}/templates/...` or `${CLAUDE_PLUGIN_ROOT}/skills/...`.
 Before you start, read the factory rules for your work: `${CLAUDE_PLUGIN_ROOT}/rules/coding-standards.md`, `${CLAUDE_PLUGIN_ROOT}/rules/design-standards.md`, `${CLAUDE_PLUGIN_ROOT}/rules/security-rules.md`. Never write in the plugin folder.

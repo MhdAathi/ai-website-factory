@@ -19,7 +19,7 @@ Stage 7 of the workflow in `CLAUDE.md`. The security baseline, including the `ge
 
 ## Workflow
 0. **Confirm a backend is needed.** A brochure site with a contact form may only need one Server Action and an email provider. Check the installed versions and the key type (publishable and secret, or legacy anon and service-role). The version-specific details are in `references/auth-nextjs.md`.
-1. **Model the data.** Follow `references/schema-and-rls.md`:
+1. **Model the data.** Follow `references/schema-and-rls.md`, and `references/data-and-api-patterns.md` for integrity, indexes, transactions, pagination, caching, audit logs, retention and AI features:
    - Entities, then primary keys, foreign keys with an explicit `on delete`, and `not null` / `unique` / `check` constraints.
    - `timestamptz` for times, and indexes on foreign keys and policy columns.
 2. **Write one migration per change** (`supabase migration new <name>` once the CLI is available). Each migration that creates a table also enables RLS, revokes default grants, grants exactly what each role needs, and creates the policies. A table never exists without its protection, even between two migrations.

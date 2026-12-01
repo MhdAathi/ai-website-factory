@@ -51,7 +51,8 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Enforce authorisation on the server for every protected resource: check **who** is asking and **what** they may do (role and ownership), not just that they're logged in. Prevent IDOR by scoping queries to the current user or tenant.
 - Default deny. New routes and endpoints are protected unless explicitly made public.
 - Add account lockout or throttling for repeated failed logins. Use generic login error messages.
-- Admin routes and data are separated and role-checked.
+- Admin routes and data are separated and role-checked. Require MFA for admin accounts where the provider supports it.
+- Password reset links are single-use and short-lived, and do not reveal whether an account exists. Users can delete their account and data, and sessions are revoked on password change.
 
 ## Database
 - Use an ORM or parameterised queries only. Never concatenate user input into SQL (this prevents SQL injection). The same applies to NoSQL query objects.
@@ -61,6 +62,10 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Encrypt sensitive fields where required. Never store card data. Use the payment provider's hosted fields.
 - Backups are configured and tested before launch. Migrations are reviewed before they run in production.
 - Select only needed columns and never return password hashes or internal fields in API responses.
+
+## AI features (only when the brief asks)
+- Keys stay server-side. Treat prompts, user text and model output as untrusted: validate with a schema, never render as HTML, never execute as code, SQL or commands.
+- Give a model only the data the current user may see. Rate limit, set spend limits, and keep a human in the loop for output that reaches customers, changes data or affects a person.
 
 ## Dependencies and supply chain
 - Commit the lockfile. Install only what is needed. Prefer well-maintained packages.
@@ -72,3 +77,5 @@ Non-negotiable for every project. If a task conflicts with these rules, stop and
 - Collect the minimum personal data needed. State why in the privacy policy.
 - Corporate sites in the UK/EU: cookie consent before non-essential analytics or marketing scripts.
 - Never log personal data, payment data, or auth credentials.
+- Define retention and deletion for each kind of personal data, and disclose third-party processors and trackers in the privacy policy.
+- Publish privacy, terms and refund or cancellation information where the site collects data or takes payments. Record font, image and library licences in `architecture.md`.

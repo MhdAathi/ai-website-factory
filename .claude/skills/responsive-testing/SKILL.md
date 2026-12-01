@@ -40,6 +40,7 @@ Stage 8 of the workflow in `CLAUDE.md`. QA proves behaviour and reports defects.
 5. **Run accessibility checks.**
    - An axe scan per route with WCAG A and AA tags. Serious and critical violations fail the test.
    - Automated scans catch only part of the problem, so also run the manual checklist in the reference: keyboard path, focus visibility and trapping, zoom to 200%, reduced motion, screen-reader labels on key controls.
+5b. **Check motion and interaction** on routes that animate, scroll smoothly or use a carousel, chart or canvas, with `references/motion-and-performance.md`: reduced motion, layout shift, smoothness, interaction responsiveness, interruptibility, keyboard use, unnecessary motion, fallbacks and third-party requests. Run them in the desktop, tablet and mobile projects.
 6. **Test forms.** Cover empty submit, invalid values, a valid submit, a server error (mocked with `page.route`), double-submit prevention, and focus moving to the first error.
 7. **Run:** `npx playwright test`. Re-run failures once, to separate flaky tests from real bugs. A test that only sometimes passes is a bug in the test or the app; never just retry it until it passes.
 8. **Report.**
@@ -52,6 +53,7 @@ Stage 8 of the workflow in `CLAUDE.md`. QA proves behaviour and reports defects.
 - [ ] No `waitForTimeout`, no CSS or XPath locators where a role or label exists, and no shared state between tests.
 - [ ] axe shows no serious or critical violations. Moderate ones are listed.
 - [ ] The manual accessibility checklist is recorded in the report.
+- [ ] Animated routes pass the motion and performance checks, or each failure is a bug with an owner.
 - [ ] Nothing ran against production. No secrets in tests or fixtures.
 
 ## Not in scope yet

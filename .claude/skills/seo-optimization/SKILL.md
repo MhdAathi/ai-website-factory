@@ -40,7 +40,8 @@ Stage 9 of the workflow in `CLAUDE.md`. The seo-specialist audits and writes SEO
    - descriptive link text, meaningful `alt` text, and no content that exists only inside images
 8. **Lighthouse.** Follow `references/lighthouse.md`: production build, mobile and desktop, at least 3 runs, median and range.
 9. **Content recommendations.** Cover the search intent per page, missing questions customers ask, and internal links between related pages. Recommend copy; frontend applies it.
-10. **Report** every issue in `audit.md` with its route, severity and owner.
+10. **Launch readiness.** Favicon and web manifest set; custom 404 page and redirects for any changed URLs; `hreflang` and per-locale metadata on multilingual sites; `LocalBusiness` JSON-LD and consistent name, address and phone for local businesses; Search Console verification and sitemap submission prepared for the client (the user does the submitting); internal links reach every indexable page; no duplicate content across URLs.
+11. **Report** every issue in `audit.md` with its route, severity and owner.
 
 ## Quality checks
 - [ ] Every indexable route has a unique title, description and canonical URL, and production `metadataBase` is set.

@@ -12,6 +12,13 @@ Copy into `docs/qa/report.md`. Mark each item **pass**, **fail (BUG-id)**, **n/a
 - B-07 Skip link works; the browser back and forward buttons behave; refresh keeps state where expected
 - B-08 404 page shows for an unknown URL and offers a way back; error boundary renders when forced
 - B-09 Cross-browser: B-01 to B-05 pass in Chromium, Firefox and WebKit
+- B-10 Edge (Chromium `msedge` channel) smoke of the main journey; iOS Safari and Android Chrome via the iPhone 15 and Pixel 7 profiles, with a real-device check marked **manual (how)** or n/a with the reason
+- B-11 Browser zoom to 200% and the smallest and largest supported viewports; features without support (for example `backdrop-filter`, View Transitions) degrade to a working layout
+- B-12 Network failure: with the network offline or a request failing (`page.route` abort), the user sees a message and a retry, and keeps their input
+- B-13 Slow network and CPU (Chromium throttling, slow 4G and 4x CPU) on the home page and one heavy route: content usable, no layout jump, LCP noted in the report
+- B-14 No placeholder text (lorem ipsum, TODO, "coming soon"), no test data and no `example.com` links in the production build
+- B-15 Media: images keep their ratio, video has captions or a transcript and a fallback, nothing autoplays with sound
+- B-16 Admin and dashboards: a non-admin gets 404 on admin routes, destructive actions ask for confirmation, tables work at 375px, lists paginate and filter on the server
 
 ## Responsive (R)
 - R-01 ◆ No horizontal scroll at each width, on every route

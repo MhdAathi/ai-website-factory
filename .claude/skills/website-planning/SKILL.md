@@ -22,6 +22,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
    - `templates/corporate-website` for corporate, business, landing and portfolio sites.
    - `templates/web-application` for apps, dashboards and booking systems.
    - Say why.
+   - Classify the site type (corporate, e-commerce, SaaS, booking, dashboard and so on) with `references/website-types.md`. It lists what to add or drop per type, and the search, notification, failure-behaviour and AI decisions to record. Not every type gets the same pages or features.
 2. **Build the route table.** One row per route: path, purpose, requirement IDs, rendering, auth, data, SEO type.
    - Every P0 requirement maps to at least one route. A route with no requirement behind it is a question for the client, not a default page.
    - Shape paths the way the App Router will hold them:
@@ -47,6 +48,7 @@ Stages 3–4 of the workflow in `CLAUDE.md`. The route table built here is what 
    - **Hosting:** Vercel by default. Static export only when no server features are needed.
    - **Environments:** local, preview and production, with a separate Supabase project per environment if a database is used.
    - **Integrations:** the owner of each, and the failure behaviour.
+   - **Libraries:** each frontend library with its tier from the ui-ux-design library catalogue, reason, licence and pinned version. Nothing outside the catalogue without the user's approval.
    - **Risks:** each with a mitigation.
    - Record decisions and deviations only. The baseline already lives in `.claude/rules/`.
 7. **Write `tasks.md`** from the project's `docs/plan/tasks.md` template, in the format below.

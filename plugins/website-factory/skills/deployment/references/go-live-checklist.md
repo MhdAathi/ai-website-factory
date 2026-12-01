@@ -24,6 +24,9 @@ Any output except the first command's is a stop. Tell the user which file it is;
 - [ ] Network restrictions and SSL enforcement are set where the plan allows.
 - [ ] Secret and service-role keys exist only in server-side Vercel variables.
 
+## Before release: handover and operations
+Follow `documentation/deployment/handover-and-maintenance.md`: monitoring, email deliverability (SPF, DKIM, DMARC), a tested backup restore, published legal pages, and the handover pack.
+
 ## Post-release verification
 - [ ] Home, the key journeys, forms (with a real submission routed to the client), and login and logout all work.
 - [ ] `robots.txt` on production allows crawling, `sitemap.xml` lists the production URLs, and canonical URLs use the custom domain.
