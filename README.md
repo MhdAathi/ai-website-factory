@@ -1,0 +1,344 @@
+# AI Website Development Factory
+
+A reusable, AI-assisted system for building client websites and web applications with [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). It packages seven specialist agents, nine skills, coding, design and security rules, two starter templates and a gated approval workflow, so a project moves from client requirements through design, development, testing, SEO and deployment in a consistent, reviewable way.
+
+You keep the Factory in one place and use it on any number of client projects. Each client website lives in its own folder and its own Git repository.
+
+![status](https://img.shields.io/badge/status-pilot--ready-yellow) ![plugin](https://img.shields.io/badge/plugin-website--factory%200.1.0-blue) ![agents](https://img.shields.io/badge/agents-7-informational) ![skills](https://img.shields.io/badge/skills-9-informational) ![licence](https://img.shields.io/badge/licence-none%20(all%20rights%20reserved)-lightgrey)
+
+> **Status:** the Factory passes all of its own checks and is ready for a controlled pilot. It has **not yet been run end to end on a real client project**, and parts of the QA and deployment workflow have never run against real services. See [Roadmap](#roadmap-and-status).
+
+## Contents
+1. [Why use this Factory?](#why-use-this-factory)
+2. [What can you build?](#what-can-you-build)
+3. [What's included](#whats-included)
+4. [How it works](#how-it-works)
+5. [Prerequisites](#prerequisites)
+6. [Installation](#installation)
+7. [Starting the Factory](#starting-the-factory)
+8. [Your first website project](#your-first-website-project)
+9. [Example prompts](#example-prompts)
+10. [Technology stack](#technology-stack)
+11. [Safety and approval system](#safety-and-approval-system)
+12. [Reusing the Factory](#reusing-the-factory)
+13. [Checking the Factory itself](#checking-the-factory-itself)
+14. [Troubleshooting](#troubleshooting)
+15. [Project structure](#project-structure)
+16. [Roadmap and status](#roadmap-and-status)
+17. [Contributing and licence](#contributing-and-licence)
+
+## Why use this Factory?
+- **A structured workflow.** Eleven stages with named owners and written outputs, from requirements to deployment.
+- **Specialist agents.** Planning, design, frontend, backend, QA, review and SEO each have their own agent, tools and file ownership, so work does not collide.
+- **Reusable skills.** Step-by-step procedures for discovery, planning, UI/UX, Next.js, backend, testing, SEO, copywriting and deployment.
+- **Consistent standards.** One set of coding, design (including motion and accessibility) and security rules applies to every project.
+- **Quality checks.** Validators, a QA framework and starter Playwright tests catch inconsistencies early.
+- **Reusable templates.** A corporate website and a full-stack web application, both built on pinned versions.
+- **Controlled deployment.** Nothing ships without your approval, and production needs its own separate confirmation.
+
+AI assistance reduces repetitive work. It does **not** guarantee bug-free or production-ready software. You review the plans, results and every approval gate.
+
+## What can you build?
+The Factory adapts to the project type. It ships two starters (a corporate website and a web application), and its planning guidance covers these types:
+
+| Type | Typical shape |
+|---|---|
+| Corporate, business and service websites | Mostly static pages, optional contact form or CMS |
+| Landing pages and portfolios / agency sites | One or a few pages, strong imagery and speed |
+| E-commerce | Catalogue, checkout through a hosted payment provider, orders |
+| SaaS platforms and full-stack web applications | Accounts, roles, database, Server Actions |
+| Admin dashboards | Tables, search, roles, audit trail |
+| Booking and reservation systems | Availability, time zones, confirmation emails |
+| Community, organisation and educational sites | Accessibility first, optional accounts and content |
+
+The actual features always depend on each project's requirements. The guidance per type is in `.claude/skills/website-planning/references/website-types.md`.
+
+## What's included
+
+### Seven agents
+| Agent | Model | Responsibility |
+|---|---|---|
+| `project-manager` | sonnet | Plans, breaks work into tasks, delegates to specialists, tracks progress and runs the quality gates |
+| `ui-ux-designer` | sonnet | Design system, wireframes, responsive and accessibility specs, motion and interaction specs |
+| `frontend-developer` | sonnet | Pages, components and styling with Next.js, React, TypeScript and Tailwind |
+| `backend-developer` | sonnet | Database, APIs, authentication, authorisation and integrations |
+| `qa-engineer` | haiku | Functional, responsive, accessibility and motion testing with Playwright. Recommends, never approves |
+| `code-reviewer` | sonnet | Read-only review of quality, security and performance |
+| `seo-specialist` | haiku | Metadata, structured data, sitemap, semantic HTML and Lighthouse reports |
+
+### Nine skills
+| Skill | Purpose |
+|---|---|
+| `client-discovery` | Turns a client request into a brief, requirements and research |
+| `website-planning` | Sitemap, user journeys, scope, architecture and the task plan |
+| `ui-ux-design` | Design direction, tokens, wireframes, motion principles and the library catalogue |
+| `nextjs-development` | Building and reviewing Next.js App Router code |
+| `backend-development` | Schema, Row Level Security, auth, Server Actions and integrations on Supabase |
+| `responsive-testing` | Playwright tests for function, responsiveness, accessibility and motion |
+| `seo-optimization` | Metadata, JSON-LD, sitemap, robots and Lighthouse |
+| `copywriting` | On-demand page copy (a pinned third-party skill, kept unmodified) |
+| `deployment` | Preview and production deployment. **You type it; Claude never starts it on its own** |
+
+### Other components
+- **Root instructions:** [`CLAUDE.md`](CLAUDE.md) holds the workflow, the agent table, the approval rules and client isolation.
+- **Rules:** [`.claude/rules/`](.claude/rules/) has coding, design and security standards. The security rules are non-negotiable.
+- **Reference documents:** [`documentation/`](documentation/) covers the agent workflow, approval gates, QA framework, deployment and GitHub workflow, and an audit and roadmap.
+- **Templates:** [`templates/corporate-website/`](templates/corporate-website/) and [`templates/web-application/`](templates/web-application/).
+- **Guardrails:** `.claude/settings.json` (permission rules) and a hook that stops agents from writing approval records.
+- **Validation:** Python checkers and shell tests under `documentation/`.
+- **Plugin:** [`plugins/website-factory/`](plugins/website-factory/) packages all of the above so it runs in a client folder, with the `/website-factory:start` command.
+
+## How it works
+The Project Manager coordinates the specialists. You approve at defined checkpoints.
+
+| # | Stage | Owner | Written output (in the client's `docs/`) |
+|---|---|---|---|
+| 1 | Requirement analysis | project-manager | brief, requirements |
+| 2 | Business and competitor research | main session | research |
+| 3 | Sitemap and planning | project-manager | sitemap, task plan |
+| 4 | Technical architecture | main session, with backend input | architecture |
+| 5 | UI/UX design | ui-ux-designer | design system, wireframes, accessibility |
+| 6 | **Your approval to build (G1)** | you | recorded in `plan/approvals.md` |
+| 7 | Development | frontend and backend developers | code, API contracts |
+| 8 | Functional, responsive and accessibility testing | qa-engineer | QA report, bug list |
+| 9 | Code, security and SEO review | code-reviewer, seo-specialist | review report, SEO audit |
+| 10 | **Your final approval (G3)** | you | recorded in `plan/approvals.md` |
+| 11 | Deployment | main session via `/website-factory:deployment` | deployment notes |
+
+Fixes found in stages 8 and 9 go back to the owning agent, and the stage is repeated. The "main session" is your own Claude Code conversation: it does research, architecture and small fixes, and it is the **only** writer of approval records. The full playbook is in [`documentation/agent-workflow.md`](documentation/agent-workflow.md).
+
+## Prerequisites
+
+### Required
+| Need | Notes |
+|---|---|
+| **Claude Code 2.1.325 or newer** | Tested on 2.1.332. An older install is a common cause of failures, see [Troubleshooting](#troubleshooting) |
+| **A Claude account with Claude Code access** | Sign in with `claude` the first time |
+| **Git** | To clone the Factory and to manage client repositories |
+| **Python 3.9 or newer** | Only to run the Factory's own checks. Nothing needs `pip install` |
+| **Access to this repository** | It is currently private |
+
+### Needed when you build a project
+| Need | Notes |
+|---|---|
+| **Node.js 22** and **npm** | The web application template requires Node 22 or newer. The corporate template requires 20.9 or newer |
+| **A GitHub account** | When a client project gets its own remote repository |
+| **A Vercel account** | Only for deploying through `/website-factory:deployment` |
+| **A Supabase project** | Only for projects with a database or accounts |
+
+### Optional
+VS Code with the Claude Code extension is the recommended editor, but not required. The Factory is tested on **macOS**. Windows is not tested (see [Troubleshooting](#troubleshooting)).
+
+## Installation
+The Factory has two parts: the **source repository** (this one) and the **plugin** that you install into your own Claude Code. Cloning the repository does **not** install the plugin. You never build client websites inside this repository.
+
+**1. Install Claude Code** and sign in. Follow the [official setup guide](https://docs.claude.com/en/docs/claude-code/setup) for your system, then check:
+```bash
+claude --version      # must print 2.1.325 or newer
+```
+
+**2. Clone the Factory.** Any location works. This example uses `~/Documents`:
+```bash
+cd ~/Documents
+git clone https://github.com/MhdAathi/ai-website-factory.git
+cd ai-website-factory
+```
+
+**3. Register the Factory as a plugin marketplace.** Run this from inside the cloned folder. It adds a marketplace named `website-factory` from the local path:
+```bash
+claude plugin marketplace add "$(pwd)"
+```
+On Windows PowerShell, use `claude plugin marketplace add "$PWD"` (untested, see Troubleshooting).
+
+**4. Install the plugin** for your user, so it is available in every folder:
+```bash
+claude plugin install website-factory@website-factory --scope user
+```
+The plugin loads from the cloned folder in place. If you move or delete the clone, the plugin stops working. If you pull new changes, restart Claude Code (or run `/reload-plugins`).
+
+**5. Verify it loaded.**
+- In a terminal: `claude plugin list` should show `website-factory@website-factory`, version `0.1.0`, scope `user`, status enabled. *(Verified.)*
+- In a new Claude Code session in any folder, the seven `website-factory:*` agents and the commands `/website-factory:start` and `/website-factory:deployment` (plus the other skills) should be available. *(Verified by reading the session's agent and command lists.)*
+- Optional, by eye: type `/website-factory:` to see the command list, and run `/agents` to see the agents. *(Not tested: these screens were not inspected.)*
+
+Verified on macOS with Claude Code 2.1.332, installing from a local path. Installing from a fresh clone on a second machine, and installing straight from the GitHub repository instead of a local path, are **not tested**.
+
+**6. Optional: run the Factory's own checks** from the repository folder (see [Checking the Factory itself](#checking-the-factory-itself)).
+
+To remove the plugin later:
+```bash
+claude plugin uninstall website-factory
+claude plugin marketplace remove website-factory
+```
+
+## Starting the Factory
+Always start from the **client project folder**, never from the Factory repository.
+
+```
+/website-factory:start
+```
+Optionally name a template: `/website-factory:start corporate-website` or `/website-factory:start web-application`.
+
+What it does:
+1. Checks that the open folder is a client folder. If you opened the Factory repository, it tells you to open the client folder instead, and stops.
+2. Loads the workflow and the three rule files from the plugin.
+3. Looks for `docs/plan/approvals.md` and `docs/plan/tasks.md`. If they are missing, it **asks** which template to use and creates them. It never overwrites existing files.
+4. **Asks** before merging the Factory's permission rules into the project's `.claude/settings.json` (a plugin cannot ship permission rules itself), and offers one read-only rule for the plugin's files.
+5. Reports the current stage and the next step.
+
+Then tell Claude about the project, and ask it to use the `website-factory:project-manager` agent to plan the work.
+
+## Your first website project
+
+**Step 1. Create a separate folder** for the client, outside the Factory:
+```bash
+mkdir -p ~/Documents/clients/acme-builders
+cd ~/Documents/clients/acme-builders
+git init
+```
+**Step 2. Open that folder in VS Code:** `code .`
+
+**Step 3. Open Claude Code** in that folder (the Claude Code panel, or run `claude` in the terminal).
+
+**Step 4. Start the Factory:** `/website-factory:start`. Choose a template when asked.
+
+**Step 5. Describe the client's business and requirements:** who they are, who the visitors are, what the site must achieve, the pages and features you expect, brand material, deadline and budget.
+
+**Step 6. Let the Factory gather requirements and plan.** The Project Manager and the discovery and planning skills produce the brief, requirements, sitemap, task list and architecture in `docs/plan/`.
+
+**Step 7. Review and approve the plan.** Read the documents and the design. When you are happy, say so in your own words. The main session records that as gate **G1** in `docs/plan/approvals.md`. No development starts before this.
+
+**Step 8. Let the agents work.** The designer, frontend developer and backend developer build against the approved plan. Each finishes with a handover note.
+
+**Step 9. Review the implementation and test results.** Read the QA report, bug list, code review and SEO audit. Fixes go back to the owning agent.
+
+**Step 10. Approve, then deploy.** When everything is clean, give your final approval (**G3**). Then type `/website-factory:deployment`. It deploys a **preview** first. Production needs a separate, explicit confirmation.
+
+The Factory is the reusable system; each client website is a separate project with its own folder, documents, `.env` and Git repository. Client data is never copied between projects.
+
+## Example prompts
+Use these after `/website-factory:start`.
+
+```text
+Start a new corporate website project for a construction company called Ridgeline Builders.
+They want a services page, project gallery, about page and a quote request form. Use the project manager to plan it.
+```
+```text
+Analyse my existing website at <URL> and recommend improvements to structure, accessibility and SEO.
+```
+```text
+Create a responsive website for a local plumber. Mobile visitors mostly want to call or request a callback.
+```
+```text
+Plan an e-commerce website for a small ceramics shop: catalogue, cart, hosted checkout, order emails.
+```
+```text
+Review the website for accessibility, performance and SEO, and write the findings to docs/.
+```
+```text
+Test the entire website before deployment, including the 375, 768, 1280 and 1536 px widths and reduced motion.
+```
+
+## Technology stack
+The default stack is a starting point. Each project picks only what it needs.
+
+| Layer | Default |
+|---|---|
+| Framework | Next.js (App Router), React, TypeScript (strict) |
+| Styling and UI | Tailwind CSS, shadcn/ui components added one at a time, Lucide icons |
+| Data and auth | PostgreSQL through Supabase, only for projects with a database or accounts |
+| Testing | Playwright, with axe for accessibility |
+| Source control and hosting | GitHub, Vercel |
+
+Landing pages, portfolios and brochure sites need no database or authentication. Motion (animation) libraries and any other frontend libraries are chosen from a vetted list with licences and measured sizes, [`library-catalogue.md`](.claude/skills/ui-ux-design/references/library-catalogue.md), and only when the design needs them. Both templates start lean with nothing extra installed.
+
+## Safety and approval system
+You stay in control.
+- **Five gates.** G1 approval to build, G2 major scope change, G3 final approval, G4 preview deployment, G5 production deployment. Details in [`documentation/workflow/approval-gates.md`](documentation/workflow/approval-gates.md).
+- **Only you approve, in your own words.** An agent's sign-off, a passing test or a review verdict is never an approval. The main session records your reply, quoted, in `docs/plan/approvals.md`.
+- **Scope changes need approval.** After G1, a new page, feature, integration, role, data model or hosting target needs your yes before work starts.
+- **Deployment only through `/website-factory:deployment`.** You type it. It defaults to preview, and production needs its own confirmation even if you passed `production`.
+- **No automatic pushes or deploys.** No agent, hook or schedule may deploy or push to a production branch.
+- **Secrets stay out of the repository.** Secret values are never read, printed or committed.
+- **Guardrails, not a wall.** Permission rules and a hook block agents from writing approval records and from risky commands. Obfuscated commands can still slip past them, so approvals rest on you, not on the hook alone. See [`documentation/workflow/permissions-and-enforcement.md`](documentation/workflow/permissions-and-enforcement.md).
+
+## Reusing the Factory
+- **Another laptop:** repeat [Installation](#installation) on that machine. The plugin is installed per Claude Code environment, not stored in the repository.
+- **Another Claude account:** that account needs Claude Code access and access to the repository, then repeats the installation in its own Claude Code.
+- **Many client projects:** keep one Factory clone and one folder and repository per client. `/website-factory:start` works in whichever client folder is open.
+- **A team:** each member clones the repository and installs the plugin. Agree on who may record approvals (the person running the main session). Shared improvements go through the Factory repository, not into client projects.
+
+## Checking the Factory itself
+From the repository root. Each command exits 0 on success. The checks use only the Python standard library.
+```bash
+python3 -I documentation/workflow/check_skills.py              # skills are well-formed
+python3 -I documentation/workflow/check_workflow.py            # agents, workflow and approval wiring
+python3 -I documentation/qa/check_qa_docs.py                   # QA documents
+python3 -I documentation/deployment/check_deployment_docs.py   # deployment documents
+bash documentation/workflow/test-enforcement.sh                # permission hook, offline
+python3 -I documentation/workflow/build-plugin.py --check      # plugin matches its sources
+```
+Live tests run real Claude Code sessions in throwaway folders and cost a few cents. The plugin test needs Claude Code 2.1.325 or newer and uses the VS Code extension binary when it finds one:
+```bash
+python3 -I documentation/workflow/test-plugin-live.py --installed
+```
+Details: [`documentation/workflow/README.md`](documentation/workflow/README.md).
+
+## Troubleshooting
+| Problem | What to try |
+|---|---|
+| **Plugin not appearing** | Run `claude plugin list`. If missing, repeat steps 3 and 4 of the installation. Restart Claude Code or run `/reload-plugins` |
+| **`/website-factory:start` is unavailable** | The plugin is not installed or not enabled: `claude plugin enable website-factory`. Check the clone still exists at the path you registered |
+| **Agents not loading** | Run `/agents`. If the `website-factory:*` agents are missing, restart Claude Code and re-check `claude --version` |
+| **Skills not loading** | Type `/website-factory:` and look for the nine skills. |
+| **Outdated or wrong Claude Code** | `claude --version` must be 2.1.325 or newer. An old global install on your `PATH` (we saw 2.1.3) fails with model errors and ignores plugin hooks. Update it, or run the VS Code extension's binary instead |
+| **Permission prompts for plugin files** | Accept the read-only rule `/website-factory:start` offers, or answer each prompt. Declining the permission rules leaves only the hook and the agents' instructions as guardrails |
+| **Client folder not recognised** | `/website-factory:start` stops if it sees `.claude/agents` and `documentation/workflow` (you opened the Factory repository). Open the client folder. The hook only acts in folders that have `docs/plan/`, which `/website-factory:start` creates |
+| **Windows** | The plugin's hook is a Bash script, and the Factory is tested on macOS only. On Windows, use WSL or Git Bash, and treat the setup as untested |
+
+## Project structure
+```
+AI-WEBSITE-FACTORY/
+├── CLAUDE.md                  root instructions: workflow, agents, approvals, client isolation
+├── .claude/
+│   ├── agents/                the seven agent definitions
+│   ├── skills/                the nine skills, with references, assets and evals
+│   ├── rules/                 coding, design and security standards
+│   ├── hooks/                 protect-records.sh (guards approval records)
+│   └── settings.json          permission rules for working in the Factory itself
+├── .claude-plugin/            marketplace.json, so the Factory can be installed as a plugin
+├── plugins/website-factory/   the generated plugin (never edit by hand)
+├── templates/
+│   ├── corporate-website/     Next.js starter for brochure and business sites
+│   └── web-application/       Next.js + Supabase starter for apps and dashboards
+├── documentation/
+│   ├── agent-workflow.md      stage playbook, ownership map, handover formats
+│   ├── workflow/              approval gates, checkers, plugin build and tests
+│   ├── qa/                    QA strategy, checklists, starter Playwright tests
+│   ├── deployment/            GitHub and Vercel workflow, rollback, handover
+│   └── roadmap.md             progress and open items
+└── projects/                  local only and ignored by Git: client projects are separate repositories
+```
+The plugin is generated from the sources above by `documentation/workflow/build-plugin.py`. Edit the sources, then rebuild.
+
+## Roadmap and status
+The detailed list is in [`documentation/roadmap.md`](documentation/roadmap.md), with the latest readiness audit in [`documentation/stage-8-audit.md`](documentation/stage-8-audit.md).
+
+**Done**
+- Workspace, seven agents, root rules and the nine skills, all passing the validator.
+- Both starter templates, built on pinned versions with lockfiles. Lint, type-check and production build pass, and `npm audit` reported no vulnerabilities at the last check.
+- Workflow, approval gates G1 to G5, QA framework, and GitHub and Vercel deployment documents.
+- Permission rules and the approval-record hook, tested offline and live on Claude Code 2.1.332.
+- The `website-factory` plugin with `/website-factory:start`, tested live in throwaway client folders.
+- A vetted frontend library catalogue, 19 motion and interaction principles, and wider standards for site types, data, security, QA, SEO and handover.
+
+**Not yet done**
+- The workflow has not run end to end on a real client project. This is the next step (a pilot).
+- Browser and device tests have not been run on a real project, and the Supabase migration, authentication flow and two-user authorisation test have never run against a real database.
+- `/website-factory:deployment`, Vercel staged production, rollback and CI have never run against real services.
+- Contact-form email delivery must be chosen per project, because the template sends no email in production.
+
+Treat the current state as ready for a **controlled pilot**, not yet for regular client projects.
+
+## Contributing and licence
+There is no `LICENSE` file, and the plugin manifest says `UNLICENSED`. The code is therefore **not open source**: all rights are reserved by default, and the repository is private. There is no contribution guide. Do not reuse or redistribute it without the owner's permission. If the repository is ever made public, add a licence first and review this section.

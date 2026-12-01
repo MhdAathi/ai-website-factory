@@ -17,6 +17,7 @@ From the factory root (the folder that holds `CLAUDE.md`):
 ```
 python3 -I documentation/workflow/check_skills.py             # skill validator (all skills)
 python3 -I documentation/workflow/test_check_skills.py        # the validator's own regression tests
+python3 -I documentation/workflow/test_claude_binary.py       # the live tests' Claude Code binary selection and version check (offline)
 python3 -I documentation/workflow/check_workflow.py           # agents, workflow docs, approval wiring
 python3 -I documentation/qa/check_qa_docs.py                  # QA documentation
 python3 -I documentation/deployment/check_deployment_docs.py  # deployment documentation
@@ -33,7 +34,7 @@ Each exits 0 on success and 1 on any failure. `-I` stops Python from loading str
 | `check_qa_docs.py`, `check_deployment_docs.py` | The QA and deployment documents agree with the agents and skills | A deployment works |
 | `test-enforcement.sh` | The record-protection hook allows and denies the right tool calls (offline) | That Claude Code runs the hook. See [permissions-and-enforcement.md](permissions-and-enforcement.md) |
 | `build-plugin.py` (`--check`) | Regenerates `plugins/website-factory/` from the factory sources; `--check` fails on drift. See [plugin.md](plugin.md) | That the plugin works in a client folder |
-| `python3 -I documentation/workflow/test-plugin-live.py [--installed]` | The plugin works in a throwaway client folder: agents, skills, `start`, hook, nothing leaked into the factory (about 20 short Haiku sessions, a few cents) | Not run by default |
+| `python3 -I documentation/workflow/test-plugin-live.py [--installed]` | The plugin works in a throwaway client folder: agents, skills, `start`, hook, nothing leaked into the factory (about 20 short Haiku sessions, a few cents). Uses the explicit path or `CLAUDE_BIN`, else the newest VS Code extension binary, else `claude` on PATH, and aborts below 2.1.325 | Not run by default |
 | `bash documentation/workflow/test-enforcement.sh --live` | Real Claude Code sessions obey the settings and the hook (about 28 short Haiku sessions, a few cents) | Not run by default |
 
 ## The skill validator's limits
