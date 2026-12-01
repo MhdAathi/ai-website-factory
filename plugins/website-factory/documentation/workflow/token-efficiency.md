@@ -2,20 +2,20 @@
 
 Audited 2026-12-01. Figures are file sizes in bytes; "tokens" divides by 4, a rough rule for English text, not a measurement.
 
-## What the Factory contains
-The Factory has **no token-saving skill of its own**. Its token controls are:
+## What DevForge contains
+DevForge has **no token-saving skill of its own**. Its token controls are:
 - Five bullets in `CLAUDE.md` ("Token efficiency").
 - Structure: skills load on demand, long guidance lives in `references/`, agents preload at most two skills, reports are capped at 10 lines.
 - Budgets checked by `check_workflow.py` (block T below). They stop growth. They do not prove savings.
 
-Three token tools exist at **user level**, outside the Factory and not shipped in the plugin:
+Three token tools exist at **user level**, outside DevForge and not shipped in the plugin:
 | Tool | How it acts | Evidence it works |
 |---|---|---|
 | RTK (`~/.claude/RTK.md`, `rtk hook claude`) | A PreToolUse hook rewrites Bash commands to condensed `rtk` forms | Observed in this session: commands were rewritten to `rtk read` and `rtk grep`. `rtk gain` (its own accounting, all projects): 107 commands, 21.7K input tokens, 5.7K saved (26.1%) on command output only |
 | caveman | A UserPromptSubmit hook injects a terse-reply instruction each turn | Observed: it was injected every turn and replies were short. Savings on reply tokens were not measured |
 | ponytail | A SessionStart hook sets a "write less code" mode | Observed as injected. Effect on code size was not measured |
 
-Not verified: whether these hooks run inside **subagents** (hooks differ per event), and no skill or agent mentions them, so nothing in the Factory depends on them. Users without them lose nothing in function.
+Not verified: whether these hooks run inside **subagents** (hooks differ per event), and no skill or agent mentions them, so nothing in DevForge depends on them. Users without them lose nothing in function.
 
 ## Context loaded (measured sizes)
 | Always on, every session | Bytes |

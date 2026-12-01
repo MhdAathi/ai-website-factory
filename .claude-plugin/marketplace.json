@@ -1,6 +1,6 @@
 {
   "name": "website-factory",
-  "owner": { "name": "AI Website Factory" },
+  "owner": { "name": "DevForge" },
   "plugins": [
     {
       "name": "website-factory",

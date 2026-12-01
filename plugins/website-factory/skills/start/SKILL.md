@@ -1,11 +1,11 @@
 ---
 name: start
-description: Start or resume an AI Website Factory build in the folder that is open now. Checks that this is a client folder and not the factory repository, loads the factory rules and workflow, offers to create the docs/plan records and the permission rules, and reports the stage and the next step. Run it once at the start of every session.
+description: Start or resume a DevForge build in the folder that is open now. Checks that this is a client folder and not the factory repository, loads the factory rules and workflow, offers to create the docs/plan records and the permission rules, and reports the stage and the next step. Run it once at the start of every session.
 disable-model-invocation: true
 argument-hint: "[corporate-website | web-application]"
 ---
 
-# Start a factory session
+# Start a DevForge session
 
 The project root is the folder this session was opened in. Everything below happens there, never in the plugin folder.
 

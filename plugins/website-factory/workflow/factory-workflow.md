@@ -1,8 +1,10 @@
-> **Plugin mode.** This is the factory's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
+> **Plugin mode.** This is DevForge's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
 > The open folder is the client project: read `projects/<client>/` as the open folder, `.claude/agents` and `.claude/rules` as the plugin's `agents/` and `rules/`.
 > `documentation/...` and `templates/...` live under `${CLAUDE_PLUGIN_ROOT}`. Work happens in the open folder, never in the plugin folder.
 
-# AI Website Development Factory
+# DevForge: AI-Powered Development System
+
+DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects. Technical names such as the `website-factory` plugin and its slash commands are unchanged.
 
 This workspace builds professional websites and full-stack web applications for multiple clients: corporate and business websites, landing pages, portfolios, full-stack web apps, admin dashboards, and booking/management systems.
 

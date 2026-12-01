@@ -1,4 +1,4 @@
-# Factory checks: how to run them on a fresh Mac
+# DevForge checks: how to run them on a fresh Mac
 
 Everything here lives in the repo. Nothing depends on a Claude account, a synced plugin or a scratchpad folder.
 

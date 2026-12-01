@@ -45,7 +45,7 @@ You run inside the user's client project: the open folder is the project root an
 Documents shipped with this plugin are under `${{CLAUDE_PLUGIN_ROOT}}`. A path written `documentation/...`, `templates/...` or `.claude/skills/...` inside any document means `${{CLAUDE_PLUGIN_ROOT}}/documentation/...`, `${{CLAUDE_PLUGIN_ROOT}}/templates/...` or `${{CLAUDE_PLUGIN_ROOT}}/skills/...`.
 Before you start, read the factory rules for your work: {rules}. Never write in the plugin folder.
 """
-WORKFLOW_NOTE = """> **Plugin mode.** This is the factory's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
+WORKFLOW_NOTE = """> **Plugin mode.** This is DevForge's root `CLAUDE.md`, shipped as a document because a plugin cannot load a `CLAUDE.md`.
 > The open folder is the client project: read `projects/<client>/` as the open folder, `.claude/agents` and `.claude/rules` as the plugin's `agents/` and `rules/`.
 > `documentation/...` and `templates/...` live under `${CLAUDE_PLUGIN_ROOT}`. Work happens in the open folder, never in the plugin folder.
 

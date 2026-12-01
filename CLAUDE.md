@@ -1,4 +1,6 @@
-# AI Website Development Factory
+# DevForge: AI-Powered Development System
+
+DevForge is an AI-powered development system that coordinates specialised AI agents, reusable skills, and structured workflows to build professional software projects. Technical names such as the `website-factory` plugin and its slash commands are unchanged.
 
 This workspace builds professional websites and full-stack web applications for multiple clients: corporate and business websites, landing pages, portfolios, full-stack web apps, admin dashboards, and booking/management systems.
 

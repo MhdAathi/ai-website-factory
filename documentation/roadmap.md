@@ -1,4 +1,4 @@
-# Factory roadmap
+# DevForge roadmap
 
 Updated 2026-12-01. Checked means done and verified. Commits on `origin/main`: `c4a5a4b` (stages 2.5 to 8), `139b72e` (plugin), `b16e449` (library catalogue, motion principles, standards audit). Anything marked uncommitted is not in a commit yet. Nothing has been deployed.
 

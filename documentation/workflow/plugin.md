@@ -1,4 +1,4 @@
-# The website-factory plugin
+# The website-factory plugin (DevForge)
 
 Runs the factory in **the client folder you have open** instead of in the factory repository. Command: `/website-factory:start`.
 
