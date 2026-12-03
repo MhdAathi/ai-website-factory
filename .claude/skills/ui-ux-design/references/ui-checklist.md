@@ -40,6 +40,17 @@ Run this on every screen before handoff. Each line is a pass/fail check. The thr
 - [ ] Video has captions or a transcript, a poster, no autoplay with sound, and a fallback.
 - [ ] Icons share one set and size, and icon-only buttons have accessible names.
 
+## Visual craft
+- [ ] Nested rounded shapes are concentric (`outer = inner + padding`).
+- [ ] Decorative borders are alpha. Control borders are solid and reach 3:1.
+- [ ] Colour tokens are OKLCH, gradients interpolate in OKLCH with a fallback, and every text pair has its ratio recorded.
+- [ ] Icon stroke matches the adjacent text weight and icon boxes match the line height.
+- [ ] Scrolling edges are masked, and the first and last items are clear at rest.
+- [ ] Icon swaps with blur are confirmations only, 200ms or less, with a reduced-motion version.
+- [ ] Dark surfaces step by lightness, with no pure black and no pure white text.
+- [ ] Any 3D camera effect is 8 degrees or less, fine pointer only, and has a static rest pose.
+- [ ] Multiply blends are isolated, never on text, and contrast is checked on the result.
+
 ## Motion
 - [ ] Motion answers an action or guides attention once; nothing loops for decoration.
 - [ ] `prefers-reduced-motion` removes or shortens all non-essential motion.

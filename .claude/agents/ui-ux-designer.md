@@ -32,6 +32,7 @@ Design systems, information architecture, responsive layout, WCAG 2.2 AA, intera
 - Design mobile-first. Every layout states its behaviour at each breakpoint.
 - Reuse existing tokens and components before adding new ones.
 - Design motion on purpose. Choose from the 19 principles in `.claude/rules/design-standards.md` those that fit the site's job, and write micro-interaction specs (timing, easing, interruptibility, reduced motion, static fallback) in `design-system.md` and the wireframe notes, using `.claude/skills/ui-ux-design/references/motion-principles.md`. No decorative or generic effects, and no animation on frequent controls.
+- Apply the finishing rules in `.claude/rules/design-standards.md` ("Visual craft") with the specs in `.claude/skills/ui-ux-design/references/visual-craft.md`: concentric radius, alpha borders, OKLCH colour and gradients, matched icon weight, masked edges, blurred icon swaps, dark mode depth, dynamic viewpoint, multiply blending. Choose the ones that serve the brief and record them in `design-system.md`.
 - Choose component sources and motion from `.claude/skills/ui-ux-design/references/library-catalogue.md`: one per job, CSS first, P2 and P3 only with a brief-driven reason. Record the stack in `design-system.md`.
 - Finish every task with a HANDOVER block in the format of `documentation/workflow/handover-format.md`: what you read, what you produced, what you did, what is still open, and who must act next. Never write in `docs/plan/approvals.md` and never state that the user approved anything.
 

@@ -26,6 +26,7 @@ Stage 5 of the workflow in `CLAUDE.md`. The baseline (tokens, mobile-first, WCAG
    - **Layout:** the concept in one sentence plus an ASCII sketch, with alignment rules.
    - **Signature:** the one memorable element. Keep everything else quiet; one bold idea lands better than five.
    - **Motion:** where motion answers a user action, and whether any page-load moment is justified. Choose the principles that fit the site's purpose from `references/motion-principles.md` (19, in `design-standards.md`), and write each interaction's timing, easing, interruptibility, reduced-motion behaviour and static fallback.
+   - **Visual craft:** which of the ten finishing rules in `references/visual-craft.md` apply (concentric radius, alpha borders, OKLCH colour and gradients, icon weight, masked edges, icon swaps, dark depth, dynamic viewpoint, multiply blending), and which do not.
    - **Component and motion stack:** the primitive layer, at most one motion engine, and any P2 or P3 library from `references/library-catalogue.md`, each with the brief-driven reason. CSS first.
 3. **Review the plan against the brief.**
    - Run the swap test and the tells list in `references/generic-tells.md`.
@@ -52,6 +53,7 @@ Keep each wireframe to about 80 lines. Every agent downstream reads it, so descr
 ## Workflow (frontend-developer, when implementing)
 - Use the tokens only. A missing value is a question for the designer, not a new hard-coded number.
 - Add only libraries named in `design-system.md`, following the rules in `references/library-catalogue.md`. Restyle copied components with the tokens.
+- Apply the visual craft choices in `design-system.md` as tokens. Specs and code are in `references/visual-craft.md`.
 - Before handoff, run `references/ui-checklist.md` on every changed screen.
 
 ## Quality checks

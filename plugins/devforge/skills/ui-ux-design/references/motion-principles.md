@@ -66,6 +66,21 @@ Frequency decides the amount: constant use gets instant response (18), occasiona
 ## Scroll, parallax and cursor effects
 Decorative, so they pass the purpose test first. Use CSS (`scroll-timeline`, `position: sticky`, `IntersectionObserver` reveals) before a scroll library. Parallax moves only background layers, by small amounts, never text being read. Cursor-following effects are desktop-only with a fine pointer (`@media (pointer: fine)`), never carry meaning, and are off under reduced motion. Reveal-on-scroll content must exist in the DOM and be readable with JavaScript off or reduced motion on.
 
+## Dynamic viewpoint (3D camera effect)
+A small camera shift that makes a 3D object, card or scene answer the pointer or scroll. It is decoration, so it passes the purpose test and the scroll, parallax and cursor rules above.
+- **Angle:** card or object tilt at most 8 degrees, camera orbit at most 10 degrees. Smooth the input (about 120ms ease-out, or a lerp of 0.08 to 0.12) so it never snaps.
+- **Where:** the object or scene, never the text being read. Copy stays still.
+- **Input:** fine pointer only (`@media (pointer: fine)`), or scroll progress through CSS `scroll-timeline`. No `deviceorientation` (iOS needs a permission prompt and large motion can cause motion sickness), unless the brief asks for it.
+- **Reduced motion and touch:** the object sits at its rest pose. The rest pose is the composition the design is judged on.
+- **Performance:** `transform` only (`perspective`, `rotateX`, `rotateY`), one effect per view, paused offscreen and when the tab is hidden. In Three.js or R3F, move the camera, not the scene, and stop the render loop when idle.
+```css
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .scene { perspective: 1000px; }
+  .scene .object { transform: rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 8deg)); transition: transform 120ms ease-out; }
+}
+```
+A small `pointermove` handler writes `--px` and `--py` in the range -1 to 1, throttled with `requestAnimationFrame`. Static fallback: the rest pose as an image or the unrotated element.
+
 ## Reduced motion
 `prefers-reduced-motion: reduce` replaces movement, never information.
 | Normal | Reduced |

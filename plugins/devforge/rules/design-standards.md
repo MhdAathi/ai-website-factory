@@ -51,7 +51,7 @@ Instead:
 ## Animation and interaction
 - Motion has a purpose: feedback, orientation, or emphasis. Not decoration.
 - Durations 100–300ms for UI feedback, up to 500ms for larger transitions; nothing ordinary runs longer. Use ease-out for entering and ease-in for leaving (principle 7).
-- Animate `transform` and `opacity` only. Never animate layout properties.
+- Animate `transform` and `opacity` only. Never animate layout properties. One exception: a `filter: blur()` crossfade on icon swaps (24px or less, 200ms or less), see `visual-craft.md`.
 - Provide hover, focus, active, loading and disabled states on interactive elements.
 - Scroll effects stay subtle and never hide content. All motion is disabled or reduced under `prefers-reduced-motion`.
 - Prefer CSS and Tailwind transitions. Add an animation library only for complex sequences, and only after approval.
@@ -85,6 +85,18 @@ Apply these 19 principles with judgement, never all at once: pick the few that s
 17. **Solid drawing:** depth from a small elevation scale (3–4 token levels), a consistent light direction and clear layering. Not a shadow on everything.
 18. **Frequency:** the more often a control is used, the less it animates. Frequent and keyboard-driven actions (tabs, menu rows, command palettes, table rows) get instant or near-instant response.
 19. **Peak-end rule:** invest the polish in the moments that decide how the visit is remembered: the success state, the end of a flow, the first meaningful result. Calm and specific, not confetti by default.
+
+## Visual craft
+Finishing rules, chosen per brief and recorded in `design-system.md`. Specs, code and limits: `.claude/skills/ui-ux-design/references/visual-craft.md`.
+- **Concentric radius:** nested shapes use outer = inner + padding.
+- **Alpha borders** for decorative edges. Control borders stay solid and reach 3:1.
+- **OKLCH palettes** and **OKLCH gradients**, with a plain fallback first. Contrast is still computed.
+- **Matched icon weight:** the icon's stroke matches the text beside it.
+- **Masked edges:** scrolling or clipped content fades out.
+- **Blurred icon swaps:** confirmations only, never frequent toggles.
+- **Dark mode depth:** lighter surfaces, not shadows. No pure black or white.
+- **Dynamic viewpoint:** a small 3D camera tilt, fine pointer only (`motion-principles.md`).
+- **Multiply blending:** brand tint over light images, never on text.
 
 ## Images, video and media
 - Real, licensed or client-supplied assets only, with the licence recorded. Avoid generic stock imagery; one strong image beats five filler ones.

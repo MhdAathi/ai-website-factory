@@ -30,6 +30,13 @@ Scale ratio: [e.g. 1.25] · Max line length: [~70ch]
 - Radius: [values and where each applies, varied by hierarchy]
 - Shadow: [values, or "none: borders only", and why]
 
+## Visual craft
+From `references/visual-craft.md`. Record each rule used and where, and each skipped and why.
+| Rule | Choice |
+|---|---|
+| Concentric radius, alpha borders, OKLCH colour, gradients | [radius pairs, edge token, ramps, fallbacks] |
+| Icon weight, masked edges, icon swaps, dark depth, viewpoint, multiply | [strokes, regions, steps, max angle, or "none"] |
+
 ## Layout
 - Container widths, grid columns per breakpoint, section rhythm.
 

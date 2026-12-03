@@ -9,7 +9,7 @@ Swap the client's name and logo for a competitor's. If the design still fits as 
 - A warm cream or off-white background with a dark serif headline and a terracotta or clay accent.
 - Near-black background with one acid-green, electric-blue or vermilion accent.
 - A tinted near-black (#0B0B0B, #111) used everywhere in place of a deliberate dark colour.
-- Gradient washes used as decoration rather than to show something.
+- Gradient washes used as decoration rather than to show something. A gradient that shows depth, a scrim or a data ramp, interpolated in OKLCH, is fine (`visual-craft.md`).
 
 ## Layout tells
 - Content chopped into identical rounded cards. One radius on everything. The same soft grey shadow under each card.
