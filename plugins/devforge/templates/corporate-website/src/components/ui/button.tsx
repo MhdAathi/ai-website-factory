@@ -1,17 +1,20 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-// Variants: primary, secondary, inverse (for use on the brand colour). States: default, hover, focus (global ring), active, disabled.
-// Always at least 44px tall for touch targets.
-type Variant = "primary" | "secondary" | "inverse";
+// Variants: primary (dark, on light surfaces), accent (lime, on dark surfaces), secondary (outline on light),
+// ghost (outline on dark), inverse (light, on dark). States: default, hover, focus (global ring),
+// active (presses to 0.97), disabled. Always at least 44px tall for touch targets.
+type Variant = "primary" | "accent" | "secondary" | "ghost" | "inverse";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-control px-5 py-2.5 text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60";
+  "group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-6 py-3 text-base font-semibold transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-brand hover:bg-brand-strong active:bg-brand-strong",
-  inverse: "bg-surface text-brand hover:bg-paper active:bg-paper",
-  secondary: "border border-brand text-brand hover:bg-brand hover:text-on-brand active:bg-brand-strong active:text-on-brand",
+  primary: "bg-brand text-on-brand hover:bg-brand-raised",
+  accent: "bg-accent text-on-accent hover:bg-accent-strong",
+  inverse: "bg-on-brand text-brand hover:bg-surface",
+  secondary: "border border-ink text-ink hover:bg-ink hover:text-on-brand",
+  ghost: "border border-brand-line text-on-brand hover:border-on-brand",
 };
 
 export function buttonClasses(variant: Variant = "primary", className = "") {

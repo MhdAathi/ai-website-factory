@@ -10,6 +10,28 @@ Checked 2026-12-01 against npm and the official sites. Sizes were measured on th
 - **Approval.** P2 and P3 additions need the user's approval (`design-standards.md`, `coding-standards.md`). Record every library in the project's `docs/plan/architecture.md` under "Libraries" with tier, reason, licence and version.
 - **Platform first.** CSS transitions, `<dialog>`, `details`, scroll-snap and Server Actions often remove the need for a package.
 
+## Pick by need
+Start from the brief, find the row, take the first option that covers it. Tiers and approval rules above still apply. Every choice goes in `design-system.md` and `architecture.md`.
+
+| Need in the brief | Options, in order |
+|---|---|
+| Buttons, forms, dialogs, menus, tabs, tables | shadcn/ui on Base UI, restyled with project tokens. Complex pickers or comboboxes: React Aria |
+| Hover, focus, small reveals, page-load fade-in | CSS transitions and `@keyframes` |
+| Presence, layout, gesture, shared-element animation | Motion with `LazyMotion` |
+| Scroll storytelling, pinned sections, split-text headlines | GSAP + `@gsap/react` (not alongside Motion without a reason) |
+| Smooth scroll on brand showcase sites | Lenis |
+| Animated text, headline effects, backgrounds | React Bits, then Magic UI (copy one, review, restyle) |
+| Bento grids, full-width sections, marquees, device mockups | Tailwind grid and CSS first. Magic UI or Aceternity for a specific effect |
+| Designer-supplied motion graphics, icons, loaders | dotLottie |
+| Interactive vector animation with states (hover, toggle, mascot) | Rive |
+| 3D product or hero scene | Three.js + React Three Fiber (+ drei) |
+| Carousel or slider | CSS scroll-snap, then Embla |
+| Inspiration and ready blocks | 21st.dev (licence stated per component only), Dribbble and Mobbin as reference, never a dependency |
+| SVG backgrounds and shapes | Haikei, exported into the repo |
+| Dashboard charts and tables | Recharts, TanStack Table |
+| Complex forms, shared client state, polling | React Hook Form, Zustand, TanStack Query |
+| Toasts, icons | Sonner, Lucide (Tabler for gaps) |
+
 ## Components and primitives
 | Library (site) | Use for | Tier | Licence | Size | Rule |
 |---|---|---|---|---|---|

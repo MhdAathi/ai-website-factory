@@ -17,7 +17,7 @@ export default function ServicesPage() {
         <div className="space-y-16">
           {services.map((service) => (
             <article key={service.slug} id={service.slug} className="grid gap-6 md:grid-cols-[1fr_2fr]">
-              <h2 className="font-serif text-heading font-semibold text-brand">{service.title}</h2>
+              <h2 className="font-display text-heading font-semibold text-brand">{service.title}</h2>
               <div className="max-w-prose space-y-4">
                 <p>{service.summary}</p>
                 <p className="font-medium text-brand">{service.outcome}</p>

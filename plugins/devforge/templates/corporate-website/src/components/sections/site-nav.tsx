@@ -26,8 +26,8 @@ export function SiteNav({ items }: { items: readonly NavItem[] }) {
   }, [isOpen]);
 
   const linkClass = (href: string) =>
-    `inline-flex min-h-11 items-center px-2 font-medium underline-offset-8 hover:underline ${
-      pathname === href ? "underline decoration-2" : ""
+    `inline-flex min-h-11 items-center px-2 font-medium underline-offset-8 hover:text-accent hover:underline ${
+      pathname === href ? "text-accent underline decoration-2" : ""
     }`;
 
   return (
@@ -45,7 +45,7 @@ export function SiteNav({ items }: { items: readonly NavItem[] }) {
       <button
         ref={toggleRef}
         type="button"
-        className="inline-flex min-h-11 items-center rounded-control border border-ink px-4 font-semibold md:hidden"
+        className="inline-flex min-h-11 items-center rounded-control border border-brand-line px-4 font-semibold active:scale-[0.97] md:hidden"
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         onClick={() => setOpenedAt(isOpen ? null : pathname)}
@@ -54,7 +54,7 @@ export function SiteNav({ items }: { items: readonly NavItem[] }) {
       </button>
 
       {isOpen && (
-        <ul id="mobile-menu" className="absolute inset-x-0 top-full flex flex-col gap-1 border-t border-line bg-surface px-4 py-4 shadow-raised md:hidden">
+        <ul id="mobile-menu" className="absolute inset-x-0 top-full flex origin-top animate-menu flex-col gap-1 border-t border-brand-line bg-brand px-4 py-4 shadow-raised md:hidden">
           {items.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className={`${linkClass(item.href)} w-full`} aria-current={pathname === item.href ? "page" : undefined}>
@@ -63,7 +63,7 @@ export function SiteNav({ items }: { items: readonly NavItem[] }) {
             </li>
           ))}
           <li className="pt-2">
-            <Link href="/contact" className={buttonClasses("primary", "w-full")}>
+            <Link href="/contact" className={buttonClasses("accent", "w-full")}>
               Get in touch
             </Link>
           </li>

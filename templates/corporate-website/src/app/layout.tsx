@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Public_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
 import { organizationJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { isIndexable, siteConfig } from "@/lib/site";
 
-const display = Newsreader({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Public_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 // Browser UI colour must be a literal here; keep it equal to --color-brand in globals.css.
-export const viewport: Viewport = { themeColor: "#0f4c4a" };
+export const viewport: Viewport = { themeColor: "#0f1714" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

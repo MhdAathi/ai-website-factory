@@ -15,7 +15,7 @@ export default function AboutPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
           <div className="max-w-prose space-y-6">
-            <h2 className="font-serif text-heading font-semibold text-brand">[[Our story]]</h2>
+            <h2 className="font-display text-heading font-semibold text-brand">[[Our story]]</h2>
             <p>[[The company history and what makes its approach different. Use real facts from the client.]]</p>
             <p>[[Credentials, certifications, awards or named clients that build trust.]]</p>
           </div>

@@ -1,16 +1,17 @@
-// One place for site-wide facts. Replace every [[placeholder]] before launch:
-//   grep -rn "\[\[" src docs
+// One place for site-wide facts. SAMPLE values below show the design at its best;
+// replace every SAMPLE and [[placeholder]] before launch:
+//   grep -rn "SAMPLE\|\[\[" src docs
 export const siteConfig = {
-  name: "[[Company name]]",
-  tagline: "[[One sentence on what you do and for whom]]",
+  name: "Meridian Works", // SAMPLE
+  tagline: "An independent studio turning ambitious B2B ideas into products people choose.", // SAMPLE
   description:
-    "[[150 to 160 characters: what the company does, where, and the main reason to get in touch]]",
+    "Meridian Works is an independent strategy, design and engineering studio helping B2B companies launch sharper products and websites that grow pipeline.", // SAMPLE
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en-GB",
-  phone: "[[+44 0000 000000]]",
-  email: "[[hello@example.com]]",
-  address: "[[Street, City, Postcode]]",
-  hours: "[[Mon to Fri, 09:00 to 17:30]]",
+  phone: "+44 20 0000 0000", // SAMPLE
+  email: "hello@example.com", // SAMPLE
+  address: "12 Example Street, London, EC1A 1AA", // SAMPLE
+  hours: "Mon to Fri, 09:00 to 17:30", // SAMPLE
 } as const;
 
 export const isIndexable = process.env.NEXT_PUBLIC_INDEXABLE === "true";
