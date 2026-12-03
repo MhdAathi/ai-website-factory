@@ -2,11 +2,11 @@
 
 The vetted list of UI, animation, 3D, utility and test libraries for client projects. Read it before choosing a component source, a motion approach or any new package. Nothing here is installed in the templates; each project adds only what its brief needs.
 
-Checked 2026-12-01 against npm and the official sites. Sizes were measured on the corporate template (Next 16.4, React 19.3, Tailwind 4): the extra gzip first-load JavaScript of a route with a minimal client demo, over a baseline of 174.5 KB (React, Next and one client component).
+Checked 2026-12-01 against npm and the official sites. OGL, PixiJS, p5.js, Babylon.js and Anime.js were added 2026-12-03: versions and licences from npm, sizes measured as the minified gzip of a minimal import with esbuild (not on the Next template, so treat them as a floor and re-measure in the project). Sizes were measured on the corporate template (Next 16.4, React 19.3, Tailwind 4): the extra gzip first-load JavaScript of a route with a minimal client demo, over a baseline of 174.5 KB (React, Next and one client component).
 
 ## How to use it
 - **Tiers.** P1: use when the need appears. P2: needs a reason from the brief. P3: copy one component at a time after review. Avoid: do not add.
-- **One per job.** One component system, one motion engine, one icon set, one carousel, one vector-animation runtime per project.
+- **One per job.** One component system, one motion engine, one icon set, one carousel, one vector-animation runtime and one graphics engine (Three.js, Babylon.js, PixiJS or OGL) per project.
 - **Approval.** P2 and P3 additions need the user's approval (`design-standards.md`, `coding-standards.md`). Record every library in the project's `docs/plan/architecture.md` under "Libraries" with tier, reason, licence and version.
 - **Platform first.** CSS transitions, `<dialog>`, `details`, scroll-snap and Server Actions often remove the need for a package.
 
@@ -25,6 +25,11 @@ Start from the brief, find the row, take the first option that covers it. Tiers 
 | Designer-supplied motion graphics, icons, loaders | dotLottie |
 | Interactive vector animation with states (hover, toggle, mascot) | Rive |
 | 3D product or hero scene | Three.js + React Three Fiber (+ drei) |
+| Custom shader or WebGL effect (gradient, distortion, particles) | OGL for a small standalone effect. Three.js `ShaderMaterial` when Three.js is already in the project. Hand-written GLSL only with a static fallback image and a pause offscreen |
+| 2D canvas scene, interactive illustration, 2D game | PixiJS |
+| Full 3D engine: physics, many models, game-like app | Babylon.js. Otherwise Three.js |
+| Generative or creative-coding visual | OGL or Three.js first. p5.js only with approval (LGPL, large) |
+| Timeline animation without React, SVG or DOM sequences | Anime.js, chosen instead of Motion and GSAP, never alongside |
 | Carousel or slider | CSS scroll-snap, then Embla |
 | Inspiration and ready blocks | 21st.dev (licence stated per component only), Dribbble and Mobbin as reference, never a dependency |
 | SVG backgrounds and shapes | Haikei, exported into the repo |
@@ -53,6 +58,11 @@ Start from the brief, find the row, take the first option that covers it. Tiers 
 | Lenis 1.3 (lenis.darkroom.engineering) | Smooth scroll on brand showcase sites | P2 | MIT | +6.3 KB | Overrides native scroll: off under `prefers-reduced-motion`, test keyboard and anchors |
 | Embla Carousel 8.6 (embla-carousel.com) | Carousels | P2 | MIT | +6.9 KB | shadcn's Carousel uses it. Prefer CSS scroll-snap when no controls are needed |
 | Three.js 0.187 + React Three Fiber 9.8 (+ drei 10.7) (threejs.org, r3f.docs.pmnd.rs) | 3D the brief asks for | P2 | MIT | +237 KB (+241 KB with drei) | `next/dynamic` with `ssr: false`, static fallback image, pause offscreen. R3F needs React `>=19 <19.4`: pin React |
+| OGL 1.0 (github.com/oframe/ogl) | Small WebGL effects, shaders, backgrounds | P2 | Unlicense (public domain) | +12.6 KB (Renderer, Program, Mesh, Triangle; minimal-import estimate) | Last release Jan 2025: small and stable, but confirm it still fits before relying on it. `next/dynamic` with `ssr: false`, static fallback, pause offscreen. Three.js is the fallback |
+| PixiJS 8.23 (pixijs.com) | 2D canvas and WebGL scenes, interactive illustrations | P2 | MIT | +154.6 KB (Application, Sprite; minimal-import estimate) | `next/dynamic` with `ssr: false`, static fallback, pause offscreen, text alternative for the canvas |
+| Babylon.js `@babylonjs/core` 9.38 (babylonjs.com) | Full 3D engine for game-like or physics-heavy scenes | P2 | Apache-2.0 | at least +173.9 KB (Engine and Scene only; a real scene is far larger) | Import from sub-paths so it tree-shakes. One 3D engine per project: Three.js is the default. `ssr: false`, static fallback |
+| p5.js 2.4 (p5js.org) | Generative and creative-coding visuals | P2, needs approval | LGPL-2.1 | +382.5 KB (default import; minimal-import estimate) | LGPL and a large bundle: record the licence in `architecture.md`, load only on the page that needs it, prefer OGL or Three.js |
+| Anime.js 5.0 (animejs.com) | Timeline, SVG and DOM animation outside React | P2 | MIT | +14.2 KB (`animate`; minimal-import estimate) | Duplicates Motion and GSAP: choose it instead of both, never alongside. Off under `prefers-reduced-motion` |
 | Rive 4.41 (rive.app) | Interactive vector animation with state machines | P2 | MIT runtime | +96.6 KB, plus WASM | Fetches WASM from jsDelivr/unpkg by default: self-host it or allow it in the CSP |
 | dotLottie 0.22 (lottiefiles.com) | Designer-supplied Lottie animations | P2 | MIT | +13.2 KB, plus WASM | Same WASM-from-CDN rule as Rive. Prefer `.lottie` over `lottie-react` JSON |
 
